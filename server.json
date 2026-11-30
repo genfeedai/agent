@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.genfeedai/genfeed",
+  "name": "ai.genfeed/genfeed",
   "title": "Genfeed",
-  "description": "Hosted Genfeed MCP server for brands, content, generation, scheduling, and analytics.",
-  "version": "0.1.12",
+  "description": "Create, review, schedule and publish on-brand posts, images, videos and articles with Genfeed.",
+  "version": "0.3.10",
   "websiteUrl": "https://genfeed.ai",
   "repository": {
-    "url": "https://github.com/genfeedai/agent",
+    "url": "https://github.com/genfeedai/genfeed.ai",
     "source": "github"
   },
   "remotes": [

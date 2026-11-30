@@ -136,6 +136,12 @@ class PackageValidationTests(unittest.TestCase):
         self.change('server.json', lambda d: d.pop('icons'))
         self.assertIn('server.json: MCP Registry icons are required', validate(self.root))
 
+    def test_registry_version_follows_the_server_not_the_plugin(self):
+        self.change('server.json', lambda d: d.update(version='0.3.10'))
+        self.assertEqual([], validate(self.root))
+        self.change('server.json', lambda d: d.update(version='0.3.10-icons.1'))
+        self.assertIn('server.json: version must be a release semver', validate(self.root))
+
     def test_package_passes(self):
         self.assertEqual([], validate(self.root))
 
