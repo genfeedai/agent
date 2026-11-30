@@ -108,7 +108,12 @@ def validate(root=ROOT):
     version = docs['plugin.json']['version']
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         errors.append('plugin.json: version must be a release semver')
+    registry_version = docs['server.json'].get('version', '')
+    if not re.fullmatch(r'\d+\.\d+\.\d+', registry_version):
+        errors.append('server.json: version must be a release semver')
     for filename, data in docs.items():
+        if filename == 'server.json':
+            continue
         for key, value in walk_values(data):
             if key == 'version' and value != version:
                 errors.append(f'{filename}: version {value} differs from {version}')
