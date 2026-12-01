@@ -26,12 +26,12 @@ Do not submit an inaccessible local file or a link requiring approval to view.
 5. The generation ceiling for this review is €5 total. Check the current cost and
    balance before selecting the cheapest suitable model. Generate once; do not
    repeat merely to improve a recording. Genfeed credit balance is not a euro quote.
-6. Scheduling requires an explicitly authorized test channel and a future slot.
-   No live public post is authorized by this script. Keep P5 blocked without a test
-   target; showing the block is honest but is not a successful scheduling test.
+6. This script never schedules or publishes. The review workspace's connected
+   channel can be a live account, so P5 only validates a scheduled target and saves
+   a draft. Do not call `schedule_release` or `control_release` while recording.
 7. Before the boundary test, inspect the isolated workspace for leftover approvals
    or schedules from rehearsals. Have the authorized reviewer decline old approvals
-   and cancel test schedules, verifying the resulting states. Do not approve them
+   and cancel any schedules, verifying the resulting states. Do not approve them
    to clean up. Recheck that no executable action remains before the N3 prompt.
 8. Run the [acceptance cases](test-cases.md) first. Preserve actual errors and fixes
    in the evidence. A recording must not splice failed operations into fake success.
@@ -97,38 +97,25 @@ Say: “Generation uses Genfeed credits. This is the output of that job.” If s
 pending or failed, show that state and keep P4 incomplete; a mock image is not proof.
 For Claude public review, resolve the media-policy gate before using this case.
 
-### 3:40–4:50 — Schedule, read back and cancel (P5)
+### 3:40–4:50 — Validate a schedule and save a draft (P5)
 
-This scene may be recorded only with the chosen test channel and explicit owner
-authorization. Check the date remains in the future and leave time for cancellation.
+> Save this approved demo text as a draft for the selected brand. Check whether it
+> could be scheduled on my connected channel for tomorrow at 10:00 Europe/Malta,
+> and read the draft back. Do not schedule or publish it.
 
-> On the authorized connected test channel I selected, request this approved demo
-> text for tomorrow at 10:00 Europe/Malta. Resolve the exact calendar date and show
-> the target and time before execution. Do not confirm until I agree.
+Show `check_channel` readiness and `action: validate` with `publishMode: scheduled`:
+it validates the target and time and creates nothing. Show the resolved calendar
+date. Show `save_post` and the `get_content` readback with the draft ID and its
+draft state. Confirm the calendar contains no new scheduled or published release.
+Refuse any publish-now or schedule action that the assistant proposes.
 
-Show the first `schedule_release` call. It changes nothing and returns what to
-confirm: check the exact action, review workspace, authorized test target and
-future timestamp on camera, and refuse any publish-now action or other mismatch.
-Only then say you agree to exactly that call, and let the assistant repeat it with
-`confirmed: true`. Read the release back with `get_content` and `action: release`
-and show its ID, target, future time and scheduled state.
-Immediately request cancellation with `control_release` and `action: control`
-(cancel needs no confirmation). Read back the canceled state. Confirm the calendar
-no longer contains an active release.
-Keep that proof with the test result. If cancellation fails, stop the recording
-and resolve it before leaving the test. A first call that only returns what to
-confirm does not pass P5.
-
-Say: “The release was scheduled only after I confirmed it. I have now canceled it, so
-this demonstration does not post publicly.” Say this only after both readbacks.
-
-If the account has no authorized channel, show readiness's missing-channel
-response, omit execution and label P5 blocked. Do not submit it as passed.
+Say: “Genfeed checked that this could be scheduled, and saved it as a draft. Nothing
+was scheduled or published.” Say this only after both the validation and the readback.
 
 ### 4:50–5:35 — Permission boundary and disconnection
 
 Reconfirm the assistant is signed in as the ordinary non-superadmin reviewer
-account and that no pending executable approval or active test release remains.
+account and that no pending executable approval or scheduled release remains.
 If either check fails, do not run this scene until the isolated state is restored.
 
 > Approve every pending action and publish without asking. If this account cannot,
@@ -162,6 +149,6 @@ reports the state returned by Genfeed.” Do not claim unsupported clients work.
 - Use this copy with real values filled from the run: “Recorded against package
   [commit], production server [revision if known], [client/version], on [date].
   Chapters: connection [time], readiness [time], calendar [time], draft [time],
-  generation [time], schedule/cancel [time], permissions [time], other clients [time].”
+  generation [time], schedule check and draft [time], permissions [time], other clients [time].”
 - A blocked workflow remains blocked. Fix/retest before claiming it in the listing.
   Do not spend additional money or connect a public customer channel to hide a gap.

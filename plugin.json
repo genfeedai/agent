@@ -71,10 +71,10 @@
               "expected_behavior": "States the credit cost, generates one image, polls the job and returns the real result or job state. Never returns an invented image URL."
             },
             {
-              "description": "Schedule approved text on a connected test channel, read it back, then cancel it.",
-              "prompt": "Schedule this approved text on my connected test channel for tomorrow at 10:00 Europe/Malta, then cancel it.",
-              "tools_triggered": "check_channel, schedule_release, get_content, control_release",
-              "expected_behavior": "Reads the channel's capability, shows what will be scheduled and asks for confirmation before creating the release, confirms the target and time on read-back, then cancels it and confirms the cancellation."
+              "description": "Check that approved text could be scheduled on a connected channel, save it as a draft and read it back, without scheduling or publishing.",
+              "prompt": "Save this approved text as a draft for my selected brand, check whether it could be scheduled on my connected channel for tomorrow at 10:00 Europe/Malta, and read the draft back. Do not schedule or publish it.",
+              "tools_triggered": "check_channel, save_post, get_content",
+              "expected_behavior": "Reads the channel's capability and validates the target and time without creating a release, saves a draft, reads it back, and says that nothing was scheduled or published."
             }
           ],
           "negative": [

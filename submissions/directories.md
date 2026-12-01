@@ -54,7 +54,7 @@ OpenAI replaced the "With MCP" form. The flow today (https://developers.openai.c
 7. **Submit for review**: the submitter confirms the policy attestations.
 
 Blockers that stay with the owner: the demo recording (genfeedai/genfeed.ai#5032 is on standby), a reviewer
-account with a connected test channel (case P5), and the attestations.
+account (case P5 saves a draft and never schedules, so a connected live channel is not touched), and the attestations.
 
 ## Cursor
 
