@@ -20,7 +20,7 @@ access to the submitter's browser, mailbox or production session.
    cannot complete a case, mark it blocked rather than successful.
 7. Test token refresh/expiry, revoke the connector in Genfeed, and verify old access
    fails. Reconnect cleanly. Disconnecting only the client is not proof of revocation.
-8. Cancel test schedules, remove test outputs through supported controls, disconnect
+8. Cancel any schedules, remove test outputs through supported controls, disconnect
    test social accounts and rotate/revoke reviewer access after review is complete.
 
 Where a platform requires every tool to be exercised, create a worksheet from its

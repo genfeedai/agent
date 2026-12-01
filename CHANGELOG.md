@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Change review case P5 from schedule-then-cancel to validate-a-schedule and save-a-draft, in `plugin.json`, `submissions/test-cases.md` and the demo script. The review workspace's channel can be a live account, so no review case schedules or publishes.
 - Add the support URL (`https://genfeed.ai/contact`) to the OpenAI interface block in `plugin.json` and the Codex manifest; OpenAI's package check blocks submission without it.
 - Point `server.json` at the registry name that is live, `ai.genfeed/genfeed`, and replace the description (it said "Approval-first") with the server's own: "Create, review, schedule and publish on-brand posts, images, videos and articles with Genfeed." Its version now follows the server release (0.3.10) instead of the plugin, because the registry picks the latest by semver and 0.2.13-icons.1 is already published.
 - Add `submissions/directories.md` (state of every directory listing and the next step) and `submissions/muse.md` (Meta Muse form answers and tool classification).
