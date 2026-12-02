@@ -48,7 +48,7 @@ contact-only personal information belong in private form fields, never the repo.
 ## OpenAI — ChatGPT and Codex
 
 Use the [With MCP route](openai.md) at https://platform.openai.com/plugins.
-Upload genfeed-openai-0.1.13.zip from the final clean build. The repository URL alone is not that
+Upload genfeed-openai-0.1.14.zip from the final clean build. The repository URL alone is not that
 upload. The build also creates a skills-only ZIP and a full ZIP for other reviews; do not use either
 for the OpenAI portal.
 

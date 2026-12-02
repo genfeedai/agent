@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.14 — 2026-12-02
+
+- Add the reviewer-accessible OpenAI demo recording URL to the combined skill and MCP package.
+- Correct P5 review copy to validate a proposed target and read back a draft, without promising date/time validation or treating a separate target as an attached, schedule-ready draft. Publishing and scheduling behavior is unchanged.
+
 ## 0.1.13 — 2026-12-02
 
 - OpenAI listing: lead the long description with one purpose (plan, draft and schedule social content), name the intended users and the limits, and set the category to Creativity. The portal could not confirm the Productivity category against a description that listed every capability. The Claude, Cursor and Grok manifests keep their wording.
