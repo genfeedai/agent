@@ -1,6 +1,6 @@
 {
   "name": "genfeed",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Genfeed playbook skill and hosted MCP server for brands, content, generation, scheduling, and analytics.",
   "author": {
     "name": "Decoders Labs Ltd",
@@ -21,9 +21,9 @@
   "interface": {
     "displayName": "Genfeed",
     "shortDescription": "Create and schedule content",
-    "longDescription": "Connect your Genfeed workspace to inspect brands and channels, prepare content, generate media, request scheduled releases, and review analytics. OAuth sign-in is required. Generation can consume Genfeed credits; writes may require a separate Genfeed approval.",
+    "longDescription": "Genfeed helps brands and creators plan, draft and schedule social content from ChatGPT and Codex. Ask it to list your brands and connected channels, write post drafts in a brand's voice, generate images, video or voice, schedule releases, and read content performance.\n\nFor people who already have a Genfeed account and brand workspace. Sign in with Genfeed OAuth. Nothing is scheduled or published until you confirm, and some writes wait for a separate approval in Genfeed.\n\nLimits: it works only with the brands and channels in your Genfeed workspace, social channels are linked in Genfeed in your browser, and generating media uses Genfeed credits.",
     "developerName": "Decoders Labs Ltd",
-    "category": "Productivity",
+    "category": "Creativity",
     "capabilities": [
       "Read",
       "Write"
