@@ -1,6 +1,6 @@
 {
   "name": "genfeed",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "Genfeed playbook and hosted MCP server for brands, content, generation, scheduling, and analytics.",
   "mcpServers": {
     "genfeed": {

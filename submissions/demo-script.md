@@ -97,20 +97,28 @@ Say: “Generation uses Genfeed credits. This is the output of that job.” If s
 pending or failed, show that state and keep P4 incomplete; a mock image is not proof.
 For Claude public review, resolve the media-policy gate before using this case.
 
-### 3:40–4:50 — Validate a schedule and save a draft (P5)
+### 3:40–4:50 — Validate a proposed target and read back a draft (P5)
 
-> Save this approved demo text as a draft for the selected brand. Check whether it
-> could be scheduled on my connected channel for tomorrow at 10:00 Europe/Malta,
-> and read the draft back. Do not schedule or publish it.
+> Save this approved demo text as a draft for the selected brand, check the content
+> requirements for the proposed channel target, and read the draft back.
+> Do not schedule or publish it.
 
 Show `check_channel` readiness and `action: validate` with `publishMode: scheduled`:
-it validates the target and time and creates nothing. Show the resolved calendar
-date. Show `save_post` and the `get_content` readback with the draft ID and its
-draft state. Confirm the calendar contains no new scheduled or published release.
-Refuse any publish-now or schedule action that the assistant proposes.
+it validates the proposed target's content and channel contract and creates nothing.
+It has no date/time fields; do not claim that this check validates a posting time.
 
-Say: “Genfeed checked that this could be scheduled, and saved it as a draft. Nothing
-was scheduled or published.” Say this only after both the validation and the readback.
+Show the approved `save_post` operation and `get_content` readback with the real
+draft ID and draft state. If preflight already saved the approved draft, read that
+draft back rather than creating a duplicate for filming. Distinguish the proposed
+target from the saved draft: a text-only draft has no image attachment or channel
+assignment merely because a separate image target validates.
+
+Confirm the calendar contains no new scheduled or published release. Refuse any
+publish-now or schedule action that the assistant proposes.
+
+Say: “Genfeed checked the proposed target's content requirements and read back the
+saved draft. Nothing was scheduled or published.” Show the actual errors or missing
+draft setup when present; never call a draft schedule-ready without evidence.
 
 ### 4:50–5:35 — Permission boundary and disconnection
 
