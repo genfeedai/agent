@@ -8,7 +8,7 @@ is not claimed until its portal shows it.
 | --- | --- | --- |
 | Claude connector (`mcp.genfeed.ai`, `/mcp/claude`) | **Published.** Updated Nov 17; three accounts used a tool in the last 30 days | Nothing. Media generation stays off it until Anthropic answers ticket #145749261 in writing |
 | Claude plugin (`genfeedai/agent`, `plugins/claude`) | **Published**, live v0.1.9, 475 installs. v0.1.12 (`4c7acb9`) passed the scan with warnings and shows Approved, but **Publish update is refused**: "held for the directory team" | Ask the directory team to clear the hold (below) |
-| OpenAI ChatGPT and Codex plugin directory | **Never submitted.** Portal reachable in the Genfeed.ai organization; the Plugins page has no drafts | Upload the ZIP, connect the server, complete the review fields, submit (below) |
+| OpenAI ChatGPT and Codex plugin directory | **In review** since 3 December 2026 (package 0.1.14, demo recording attached); the portal estimates completion on 19 December. Not published | Wait for OpenAI's decision; answer any finding it raises. Steps below record how it was submitted |
 | Cursor Marketplace | **Application not locatable.** The form at `cursor.com/marketplace/publish` is open for an individual account and there is no status page | Resend only after the status check below |
 | Grok Bot | No directory of its own; inherits Cursor's marketplace | Follows Cursor |
 | Meta Muse | **Never applied** | [muse.md](muse.md) |

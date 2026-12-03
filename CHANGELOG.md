@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record in `submissions/directories.md` that the OpenAI plugin is in review (package 0.1.14).
+
 ## 0.1.14 — 2026-12-02
 
 - Add the reviewer-accessible OpenAI demo recording URL to the combined skill and MCP package.
