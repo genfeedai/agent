@@ -3,7 +3,7 @@ name: genfeed
 description: Manage Genfeed brand context, draft posts and articles, schedule existing assets, and read content analytics from Claude. This connector does not generate images, video or audio.
 license: MIT
 metadata:
-  version: "0.1.16"
+  version: "0.1.17"
 ---
 
 # Genfeed for Claude
