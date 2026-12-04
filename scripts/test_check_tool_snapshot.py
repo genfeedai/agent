@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from check_tool_snapshot import check
+from check_tool_snapshot import check, write_outputs
 
 RELEASE_SHA = 'a' * 40
 OLD_SHA = 'b' * 40
@@ -28,15 +28,23 @@ class ToolSnapshotDriftTests(unittest.TestCase):
         return root
 
     def test_matching_revision_is_current(self):
-        is_current, message = check(fake_fetch, self.root_with_revision(RELEASE_SHA))
+        is_current, message, tag = check(fake_fetch, self.root_with_revision(RELEASE_SHA))
         self.assertTrue(is_current)
         self.assertIn('v9.9.9', message)
+        self.assertEqual(tag, 'v9.9.9')
 
     def test_old_revision_is_reported_as_behind(self):
-        is_current, message = check(fake_fetch, self.root_with_revision(OLD_SHA))
+        is_current, message, tag = check(fake_fetch, self.root_with_revision(OLD_SHA))
         self.assertFalse(is_current)
         self.assertIn(OLD_SHA, message)
         self.assertIn(RELEASE_SHA, message)
+        self.assertEqual(tag, 'v9.9.9')
+
+    def test_outputs_are_one_line_each(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'output'
+            write_outputs('v9.9.9', 'behind', path)
+            self.assertEqual(path.read_text(), 'tag=v9.9.9\nmessage=behind\n')
 
 
 if __name__ == '__main__':
