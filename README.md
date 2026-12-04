@@ -50,6 +50,16 @@ Complete OAuth when prompted. This config connects tools; it does not install th
 playbook. For skill-only installation use the command below. A published plugin
 bundles both. [Cursor submission instructions](submissions/cursor.md).
 
+### Antigravity
+
+This repository is an Antigravity plugin: `.antigravity-plugin/plugin.json` points at the shared `skills/genfeed` playbook, `mcp_config.json` connects the hosted server, and `rules/AGENTS.md` is the always-on rule that sends the agent to the brand's writing rules before it writes content. Install it from the repository:
+
+```bash
+agy plugin install genfeedai/agent
+```
+
+Complete OAuth when prompted. Validate a checkout with `agy plugin validate --strict .`.
+
 ### Codex
 
 For the packaged skill and connector, register this repository's marketplace:
@@ -64,6 +74,12 @@ and install Genfeed. Registration alone does not install it. Direct MCP-only set
 ```bash
 codex mcp add genfeed --url "https://mcp.genfeed.ai/mcp?toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding"
 codex mcp login genfeed
+```
+
+To make Codex follow the brand's writing rules, add this line to the `AGENTS.md` of the repository you write content from. The plugin does not add it for you:
+
+```text
+Before you write or generate content for a brand with Genfeed, call `get_context` with `action: brand_context` and follow the `writingRules` it returns, or let `generate_text` with `action: content` write it. The brand rule wins over your own style.
 ```
 
 If Genfeed discovery describes a tool that Codex cannot call, refresh the client's
