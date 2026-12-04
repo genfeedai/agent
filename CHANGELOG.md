@@ -4,6 +4,12 @@
 
 - Record in `submissions/directories.md` that the OpenAI plugin is in review (package 0.1.14).
 
+## 0.1.16 — 2026-12-04
+
+- Every client now tells the agent to read the brand's writing rules before it writes content: `get_context` with `action: brand_context`, then follow `writingRules`, or let `generate_text` write it. The brand rule wins over the agent's own style. Added to the combined skill (hard rule 9), the Claude plugin skill, `GEMINI.md`, a new always-on `rules/AGENTS.md`, and a line for a repository's `AGENTS.md` in the Codex section of the README.
+- Add an Antigravity plugin at the repository root (`.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, the shared `skills/genfeed`). It has not been run through `agy plugin validate`, installed or imported in Antigravity from this environment.
+- `scripts/validate.py` checks the new manifests, the Antigravity connector URL and that each client file carries the writing-rules instruction.
+
 ## 0.1.15 — 2026-12-04
 
 - Claude plugin: serve the directory icon as `icon.png` (512 × 512 PNG) instead of the progressive JPEG, and add `documentationUrl`, `supportUrl` and `termsOfServiceUrl` next to `icon` and `privacyPolicyUrl`, the five fields the directory reads from `plugin.json`.

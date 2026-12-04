@@ -1,0 +1,20 @@
+{
+  "name": "genfeed",
+  "displayName": "Genfeed",
+  "version": "0.1.16",
+  "description": "Genfeed playbook skill, hosted MCP server and an always-on rule for brands, content, generation, scheduling and analytics.",
+  "logo": "./assets/icon-512.png",
+  "suggestedPrompts": [
+    "List my Genfeed brands and check their publishing readiness.",
+    "Write a LinkedIn draft for my selected brand without publishing it.",
+    "Show my content calendar and recent performance."
+  ],
+  "author": {
+    "name": "Decoders Labs Ltd",
+    "url": "https://genfeed.ai"
+  },
+  "homepage": "https://github.com/genfeedai/agent",
+  "repository": "https://github.com/genfeedai/agent",
+  "license": "MIT",
+  "keywords": ["genfeed", "mcp", "social", "content", "scheduler"]
+}

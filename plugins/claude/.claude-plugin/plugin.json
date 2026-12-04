@@ -1,6 +1,6 @@
 {
   "name": "genfeed",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Manage Genfeed brands, drafts, existing assets, scheduling and analytics in Claude. It does not generate images, video or audio.",
   "author": {
     "name": "Genfeed",
