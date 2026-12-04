@@ -40,14 +40,27 @@ class PackageValidationTests(unittest.TestCase):
         self.change('plugins/claude/.mcp.json', lambda d: d['mcpServers']['genfeed'].update(url='https://mcp.genfeed.ai/mcp'))
         self.assertIn('Claude connector URL drift', validate(self.root))
 
+    def test_antigravity_connector_drift_rejected(self):
+        self.change('mcp_config.json', lambda d: d['mcpServers']['genfeed'].update(serverUrl='https://mcp.genfeed.ai/mcp'))
+        self.assertIn('connector URL drift', validate(self.root))
+
+    def test_writing_rule_missing_from_a_client_rejected(self):
+        for name in ('GEMINI.md', 'rules/AGENTS.md', 'plugins/claude/skills/genfeed/SKILL.md'):
+            with self.subTest(name=name):
+                path = self.root / name
+                original = path.read_text()
+                path.write_text(original.replace('writingRules', 'rules'))
+                self.assertIn(f'{name}: must tell the agent to read the brand writing rules before writing content', validate(self.root))
+                path.write_text(original)
+
     def test_claude_skill_null_metadata_rejected(self):
         path = self.root / 'plugins/claude/skills/genfeed/SKILL.md'
-        path.write_text(path.read_text().replace('metadata:\n  version: "0.1.15"', 'metadata: null'))
+        path.write_text(path.read_text().replace('metadata:\n  version: "0.1.16"', 'metadata: null'))
         self.assertIn('Claude skill release version drift', validate(self.root))
 
     def test_claude_skill_version_drift_rejected(self):
         path = self.root / 'plugins/claude/skills/genfeed/SKILL.md'
-        path.write_text(path.read_text().replace('0.1.15', '0.0.0'))
+        path.write_text(path.read_text().replace('0.1.16', '0.0.0'))
         self.assertIn('Claude skill release version drift', validate(self.root))
 
     def test_claude_skill_unknown_tool_rejected(self):
@@ -93,7 +106,7 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_scalar_skill_metadata_rejected(self):
         path = self.root / 'skills/genfeed/SKILL.md'
-        path.write_text(path.read_text().replace('metadata:\n  version: "0.1.15"', 'metadata: invalid'))
+        path.write_text(path.read_text().replace('metadata:\n  version: "0.1.16"', 'metadata: invalid'))
         self.assertIn('SKILL.md: metadata must map strings to strings', validate(self.root))
 
     def test_invalid_yaml_rejected(self):

@@ -7,7 +7,7 @@ description: >-
   a pending Genfeed approval.
 license: MIT
 metadata:
-  version: "0.1.15"
+  version: "0.1.16"
 ---
 
 # Genfeed
@@ -26,6 +26,7 @@ Every tool except `find_tools`, `get_assets` and `resolve_approval` takes an `ac
 6. A pending approval is the user's decision. It is decided in the Genfeed review inbox, never by the agent. `resolve_approval` is listed only on the staff endpoint (`/mcp/admin`); a standard connection does not list it, so do not look for it or work around its absence. Tell the user an approval is pending, with its link or ID, and stop. Never claim that a pending action has completed.
 7. Call `get_context` with `action: account` (it returns the credit balance and usage) before batch generation or batch scheduling.
 8. Connect to `https://mcp.genfeed.ai/mcp`. The server ignores the `toolsets` and `profile` query (checked against genfeedai/genfeed.ai v0.3.8), so every connection lists every tool its endpoint and the caller's role allow; the packaged URL keeps the query only so installed clients stay valid. Use `find_tools` without arguments to list the tools, with `query` to search by tool or action name, and with `name` to inspect one schema, its permissions and its credit cost. Do not guess a tool name.
+9. Before you write or generate content for a brand, call `get_context` with `action: brand_context` and `input: {brandId, contentType, platform}` and follow the `writingRules` it returns, or let `generate_text` with `action: content` write it. Where your own style or a skill disagrees with a brand rule, the brand rule wins. Do not shorten, reformat or add hashtags to the result beyond what the brand rules ask for.
 
 ## Connect
 
@@ -61,7 +62,7 @@ API key, only when the client has no OAuth. The user runs `genfeed login`, then 
 
 ## Draft and generate
 
-`save_post` with `action: post` writes a draft. It has no `confirmed` flag; a pending approval is decided in the Genfeed review inbox. Copy comes from you, using `get_context` with `action: brand_context` and `input: {brandId, contentType, platform}` for the writing rules, or from `generate_text` with `action: content`, which saves a draft and returns a `postId`. Attach media by calling `save_post` again with `input: {postId, brandId, mediaUrls}`, using hosted URLs from `generate_media`, `get_assets`, or a URL the user supplied. `save_post` with `action: article` imports reviewed HTML as an unpublished article draft; publishing it is `control_release` with `action: publish`.
+`save_post` with `action: post` writes a draft. It has no `confirmed` flag; a pending approval is decided in the Genfeed review inbox. Copy follows hard rule 9: the writing rules from `get_context` with `action: brand_context`, or `generate_text` with `action: content`, which saves a draft and returns a `postId`. Attach media by calling `save_post` again with `input: {postId, brandId, mediaUrls}`, using hosted URLs from `generate_media`, `get_assets`, or a URL the user supplied. `save_post` with `action: article` imports reviewed HTML as an unpublished article draft; publishing it is `control_release` with `action: publish`.
 
 ## Check
 

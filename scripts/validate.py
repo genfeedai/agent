@@ -18,6 +18,7 @@ MANIFESTS = (
     '.cursor-plugin/plugin.json', '.cursor-plugin/mcp.json',
     '.grok-plugin/plugin.json', '.grok-plugin/marketplace.json',
     '.agents/plugins/marketplace.json',
+    '.antigravity-plugin/plugin.json', 'mcp_config.json',
 )
 URL_PATTERN = re.compile(r'https?://[^\s)\]>"\x27`]+')
 CREDENTIAL_PATTERN = re.compile(
@@ -27,11 +28,16 @@ CREDENTIAL_PATTERN = re.compile(
 # backticked snake_case name in them must be a tool in the catalog snapshot.
 PLAYBOOKS = (
     'skills/genfeed/SKILL.md', 'plugins/claude/skills/genfeed/SKILL.md', 'plugins/claude/README.md',
-    'GEMINI.md', 'llms-install.md', 'README.md', 'AGENTS.md', 'CONTRIBUTING.md',
+    'GEMINI.md', 'rules/AGENTS.md', 'llms-install.md', 'README.md', 'AGENTS.md', 'CONTRIBUTING.md',
     'submissions/test-cases.md', 'submissions/reviewer-setup.md', 'submissions/demo-script.md',
 )
 # Backticked snake_case words in those files that are not tools: response states.
 NOT_TOOLS = {'approval_pending'}
+# Every client file that tells an agent how to write content must send it to the brand rules.
+WRITING_RULE_FILES = (
+    'skills/genfeed/SKILL.md', 'plugins/claude/skills/genfeed/SKILL.md', 'GEMINI.md', 'rules/AGENTS.md', 'README.md',
+)
+WRITING_RULE_MARKERS = ('action: brand_context', 'writingRules')
 SKIP = {'.git', '.venv', '__pycache__', '.worktrees', 'build'}
 
 
@@ -156,6 +162,15 @@ def validate(root=ROOT):
     for entry in connectors:
         if entry.get('url', entry.get('httpUrl')) != expected_url:
             errors.append('connector URL drift')
+    if docs['mcp_config.json']['mcpServers']['genfeed'].get('serverUrl') != expected_url:
+        errors.append('connector URL drift')
+    for filename in WRITING_RULE_FILES:
+        text = (root / filename).read_text()
+        if any(marker not in text for marker in WRITING_RULE_MARKERS):
+            errors.append(f'{filename}: must tell the agent to read the brand writing rules before writing content')
+    logo = docs['.antigravity-plugin/plugin.json'].get('logo', '')
+    if Path(logo).is_absolute() or '..' in Path(logo).parts or not (root / logo).is_file():
+        errors.append('.antigravity-plugin/plugin.json: invalid logo path')
     if docs['plugins/claude/.mcp.json']['mcpServers']['genfeed'].get('url') != 'https://mcp.genfeed.ai/mcp/claude':
         errors.append('Claude connector URL drift')
     if docs['plugins/claude/.mcp.json']['mcpServers']['genfeed'].get('type') != 'http':

@@ -3,7 +3,7 @@ name: genfeed
 description: Manage Genfeed brand context, draft posts and articles, schedule existing assets, and read content analytics from Claude. This connector does not generate images, video or audio.
 license: MIT
 metadata:
-  version: "0.1.15"
+  version: "0.1.16"
 ---
 
 # Genfeed for Claude
@@ -12,7 +12,7 @@ Connect with browser OAuth to `https://mcp.genfeed.ai/mcp/claude`. Use the schem
 
 ## Content operations
 
-- Read the chosen brand with `get_context` (`action: brand_context`, `input: {brandId, contentType, platform}`). Write copy in Claude using the brand's voice and the writing rules it returns.
+- Read the chosen brand with `get_context` (`action: brand_context`, `input: {brandId, contentType, platform}`). Before you write any copy for the brand, call it with the content type and platform and follow the `writingRules` it returns. Where your own style or a skill disagrees with a brand rule, the brand rule wins. Do not shorten, reformat or add hashtags beyond what the brand rules ask for.
 - Save posts with `save_post` (`action: post`) and articles with `save_post` (`action: article`, then `action: article_update` to edit). These are drafts and `save_post` never publishes. When a call returns “approval_pending”, give the user the review link and wait; do not bypass the approval or claim the draft already exists. Attach existing media by calling `save_post` again with `input: {postId, brandId, mediaUrls}`.
 - Use `get_assets` to show existing media in the native Library gallery. Use `get_content` (`action: posts`, `action: release`, `action: articles` or `action: article_preview`) to review existing content.
 - Check `check_channel` with `action: readiness` and `input: {brandId}`, then `action: capabilities` with `input: {platform}` and `action: validate` with the proposed target in `input`, before preparing a release. Only schedule when the user explicitly asks. `schedule_release` (`action: create` or `update`) uses existing assets and the user's connected channels; a scheduled create changes nothing on the first call and returns what to confirm, so show it and repeat with `confirmed: true` in `input` only after the user agrees in this conversation. `control_release` (`action: control` or `publish`) follows the same confirmation for publish-now, resume and publish.
