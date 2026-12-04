@@ -5,6 +5,10 @@
 - The `tool-snapshot` workflow now refreshes the snapshot itself: when it is behind the latest genfeed.ai release it checks out that tag, runs `scripts/refresh_tools.py` and opens or updates one pull request from `automation/tool-snapshot`. The job stays red, with the same message, until the snapshot on main matches the release.
 - Record in `submissions/directories.md` that the OpenAI plugin is in review (package 0.1.14).
 
+## 0.1.17 — 2026-12-04
+
+- Replace the Claude plugin icon and `assets/icon-512.png` (Codex and Antigravity logo) with the Genfeed mark as a plain full-bleed black 512 × 512 PNG: white G on black, no rounded corners or other colour at the edges.
+
 ## 0.1.16 — 2026-12-04
 
 - Every client now tells the agent to read the brand's writing rules before it writes content: `get_context` with `action: brand_context`, then follow `writingRules`, or let `generate_text` write it. The brand rule wins over the agent's own style. Added to the combined skill (hard rule 9), the Claude plugin skill, `GEMINI.md`, a new always-on `rules/AGENTS.md`, and a line for a repository's `AGENTS.md` in the Codex section of the README.

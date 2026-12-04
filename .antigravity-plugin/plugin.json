@@ -1,7 +1,7 @@
 {
   "name": "genfeed",
   "displayName": "Genfeed",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Genfeed playbook skill, hosted MCP server and an always-on rule for brands, content, generation, scheduling and analytics.",
   "logo": "./assets/icon-512.png",
   "suggestedPrompts": [
