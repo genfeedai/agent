@@ -34,19 +34,28 @@ def snapshot_revision(root=ROOT):
     return catalog['sourceRevision']
 
 
+def write_outputs(tag, message, path):
+    """Hand the release tag and the message to later workflow steps (one line each)."""
+    with open(path, 'a') as file:
+        file.write(f'tag={tag}\nmessage={message}\n')
+
+
 def check(fetch=fetch_json, root=ROOT):
+    """Return (is_current, message, tag)."""
     tag, expected = release_catalog_revision(fetch)
     recorded = snapshot_revision(root)
     if recorded == expected:
-        return True, f'Tool snapshot matches {SOURCE} {tag} (catalog revision {expected}).'
+        return True, f'Tool snapshot matches {SOURCE} {tag} (catalog revision {expected}).', tag
     return False, (
         f'Tool snapshot is behind {SOURCE} {tag}: recorded catalog revision {recorded}, '
         f'release catalog revision {expected}. Check out {tag} in the main repo and run '
         '`python3 scripts/refresh_tools.py <main repo checkout>`.'
-    )
+    ), tag
 
 
 if __name__ == '__main__':
-    is_current, message = check()
+    is_current, message, tag = check()
     print(message)
+    if os.environ.get('GITHUB_OUTPUT'):
+        write_outputs(tag, message, os.environ['GITHUB_OUTPUT'])
     sys.exit(0 if is_current else 1)

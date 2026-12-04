@@ -1,22 +1,103 @@
 name: tool-snapshot
 
+# Daily: compare the tool snapshot with the latest genfeed.ai release. When it is
+# behind, regenerate it from that release tag and open (or update) one pull
+# request. The job stays red until the snapshot on main matches the release, so
+# a refresh that nobody has merged is still visible.
 on:
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tool-snapshot
+  cancel-in-progress: false
 
 jobs:
   tool-snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
+    env:
+      BRANCH: automation/tool-snapshot
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          persist-credentials: false
+          ref: main
       - name: Compare the snapshot with the latest genfeed.ai release
+        id: check
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/check_tool_snapshot.py
+      - name: Check out the release tag of the main repository
+        if: steps.check.outcome == 'failure' && steps.check.outputs.tag != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: genfeedai/genfeed.ai
+          ref: ${{ steps.check.outputs.tag }}
+          path: main-repo
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Set up Bun
+        if: steps.check.outcome == 'failure' && steps.check.outputs.tag != ''
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: main-repo/.bun-version
+      - name: Install the main repository and build mcp-kit
+        if: steps.check.outcome == 'failure' && steps.check.outputs.tag != ''
+        working-directory: main-repo
+        run: |
+          bun install --frozen-lockfile --ignore-scripts
+          bun run --cwd packages/mcp-kit build
+      - name: Regenerate the snapshot
+        if: steps.check.outcome == 'failure' && steps.check.outputs.tag != ''
+        run: python3 scripts/refresh_tools.py main-repo | tee refresh.log
+      - name: Open or update the pull request
+        if: steps.check.outcome == 'failure' && steps.check.outputs.tag != ''
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          if git diff --quiet -- skills/genfeed/references submissions/tool-acceptance.csv; then
+            echo "The refresh changed nothing; not opening a pull request."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$BRANCH"
+          git add skills/genfeed/references submissions/tool-acceptance.csv
+          git commit -m "chore: refresh the tool snapshot for genfeed.ai $TAG"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          {
+            if [ "$(gh issue view 40 --json state --jq .state)" = OPEN ]; then echo 'Fixes #40'; echo; fi
+            echo "Regenerated from the \`$TAG\` release of genfeedai/genfeed.ai with \`scripts/refresh_tools.py\`."
+            echo
+            echo '```text'
+            cat refresh.log
+            echo '```'
+            echo
+            echo 'Acceptance rows of tools that stayed keep their recorded results; check them against the changed schemas before relying on them. New tools start as `NOT RUN`.'
+            echo
+            echo 'Opened by the `tool-snapshot` workflow. It updates this pull request on its next run instead of opening another.'
+          } > pr-body.md
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "chore: refresh the tool snapshot for genfeed.ai $TAG" --body-file pr-body.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "chore: refresh the tool snapshot for genfeed.ai $TAG" --body-file pr-body.md
+          fi
+          # Pushes made with the workflow token do not start other workflows.
+          gh workflow run validate.yml --ref "$BRANCH"
+      - name: Stay red until main matches the release
+        if: steps.check.outcome == 'failure'
+        env:
+          MESSAGE: ${{ steps.check.outputs.message || 'The snapshot check failed before it could compare; see its log.' }}
+        run: |
+          echo "::error::$MESSAGE"
+          exit 1

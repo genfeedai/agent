@@ -16,6 +16,8 @@ Refresh the assembled catalog from a monorepo checkout with committed actions so
 python3 scripts/refresh_tools.py /path/to/genfeed.ai
 ```
 
+The `tool-snapshot` workflow runs this daily against the latest genfeed.ai release and opens or updates one pull request, so a manual refresh is only needed to test a change before a release.
+
 This records the source actions revision, updates the JSON snapshot and renders
 the Markdown reference. Reconcile `submissions/tool-acceptance.csv` with the new
 inventory; do not carry forward a passing result without checking the changed
