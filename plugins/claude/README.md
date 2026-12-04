@@ -10,6 +10,6 @@ In Claude or Cowork, add `https://mcp.genfeed.ai/mcp/claude` as a custom connect
 
 The plugin includes its own content-operations skill and restricted hosted MCP connector. Generation, workflows, batches, remix and approval redemption are unavailable. Other clients use the standard Genfeed creative connector.
 
-This is not yet a published public Claude directory listing. Source: [genfeedai/agent](https://github.com/genfeedai/agent). Published by Genfeed / Decoders Labs Ltd.
+Listed in the Claude directory. Source: [genfeedai/agent](https://github.com/genfeedai/agent). Published by Genfeed / Decoders Labs Ltd.
 
 [Privacy policy](https://genfeed.ai/privacy) · [Terms](https://genfeed.ai/terms) · [Support](https://genfeed.ai/contact)

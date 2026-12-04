@@ -1,6 +1,6 @@
 {
   "name": "genfeed",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Manage Genfeed brands, drafts, existing assets, scheduling and analytics in Claude. It does not generate images, video or audio.",
   "author": {
     "name": "Genfeed",
@@ -16,6 +16,9 @@
     "content",
     "scheduler"
   ],
-  "icon": "./.claude-plugin/icon.jpg",
-  "privacyPolicyUrl": "https://genfeed.ai/privacy"
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://genfeed.ai/privacy",
+  "documentationUrl": "https://github.com/genfeedai/agent#readme",
+  "supportUrl": "https://genfeed.ai/contact",
+  "termsOfServiceUrl": "https://genfeed.ai/terms"
 }

@@ -4,6 +4,11 @@
 
 - Record in `submissions/directories.md` that the OpenAI plugin is in review (package 0.1.14).
 
+## 0.1.15 — 2026-12-04
+
+- Claude plugin: serve the directory icon as `icon.png` (512 × 512 PNG) instead of the progressive JPEG, and add `documentationUrl`, `supportUrl` and `termsOfServiceUrl` next to `icon` and `privacyPolicyUrl`, the five fields the directory reads from `plugin.json`.
+- Claude plugin README no longer says it is not a published directory listing.
+
 ## 0.1.14 — 2026-12-02
 
 - Add the reviewer-accessible OpenAI demo recording URL to the combined skill and MCP package.
