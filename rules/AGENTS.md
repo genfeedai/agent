@@ -4,4 +4,6 @@ Before you write or generate content for a brand with Genfeed, call `get_context
 
 Before you create a video or image and the person has not named a reference, call get_insights(action=worked) with the format and show what it returns: their own best recent posts and the strongest outliers, each with its numbers. Let the person pick one as the reference. When it finds nothing, say so and offer to continue without a reference. Never copy a reference's footage or words.
 
+Before you generate a video or image, call generate_media(action=brief) with the hook, the scenes with their timing, the length, the format, the reference if there is one, and what the brand kit requires, and show the brief card. Generate nothing until the person presses Generate versions or Generate one on it. Then make each version with its own generate_media(action=media) call, call generate_media(action=versions) with the brief id and the asset ids, and let the person pick one. When they ask for one result, make one.
+
 Follow the `genfeed` skill for everything else. Pick the brand with `get_context` and `action: brands`; never guess a `brandId`. Posts stay drafts until the person agrees in this conversation.
