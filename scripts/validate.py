@@ -38,6 +38,15 @@ WRITING_RULE_FILES = (
     'skills/genfeed/SKILL.md', 'plugins/claude/skills/genfeed/SKILL.md', 'GEMINI.md', 'rules/AGENTS.md', 'README.md',
 )
 WRITING_RULE_MARKERS = ('action: brand_context', 'writingRules')
+# The clients that can create media tell the agent to ask what worked first. This is the sentence the
+# Genfeed MCP server instructions and Genfeed Desktop carry (WHAT_WORKED_AGENT_INSTRUCTION in genfeed.ai).
+WHAT_WORKED_FILES = ('skills/genfeed/SKILL.md', 'GEMINI.md', 'rules/AGENTS.md')
+WHAT_WORKED_INSTRUCTION = (
+    'Before you create a video or image and the person has not named a reference, call get_insights(action=worked) '
+    'with the format and show what it returns: their own best recent posts and the strongest outliers, each with its numbers. '
+    'Let the person pick one as the reference. When it finds nothing, say so and offer to continue without a reference. '
+    "Never copy a reference's footage or words."
+)
 SKIP = {'.git', '.venv', '__pycache__', '.worktrees', 'build'}
 
 
@@ -168,6 +177,9 @@ def validate(root=ROOT):
         text = (root / filename).read_text()
         if any(marker not in text for marker in WRITING_RULE_MARKERS):
             errors.append(f'{filename}: must tell the agent to read the brand writing rules before writing content')
+    for filename in WHAT_WORKED_FILES:
+        if WHAT_WORKED_INSTRUCTION not in (root / filename).read_text():
+            errors.append(f'{filename}: must tell the agent to ask what worked before creating, in the shared words')
     logo = docs['.antigravity-plugin/plugin.json'].get('logo', '')
     if Path(logo).is_absolute() or '..' in Path(logo).parts or not (root / logo).is_file():
         errors.append('.antigravity-plugin/plugin.json: invalid logo path')

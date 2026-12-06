@@ -8,4 +8,6 @@ OAuth is the default. On 401, stop. An API key is an `Authorization: Bearer` hea
 
 Before you write or generate content for a brand, call `get_context` with `action: brand_context` and `input: {brandId, contentType, platform}` and follow the `writingRules` it returns, or let `generate_text` with `action: content` write it. Where your own style disagrees with a brand rule, the brand rule wins. Do not shorten, reformat or add hashtags beyond what the brand rules ask for.
 
+Before you create a video or image and the person has not named a reference, call get_insights(action=worked) with the format and show what it returns: their own best recent posts and the strongest outliers, each with its numbers. Let the person pick one as the reference. When it finds nothing, say so and offer to continue without a reference. Never copy a reference's footage or words.
+
 A setup check is `get_context` with `action: account` and with `action: brands`, both read-only.

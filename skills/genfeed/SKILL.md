@@ -27,6 +27,7 @@ Every tool except `find_tools`, `get_assets` and `resolve_approval` takes an `ac
 7. Call `get_context` with `action: account` (it returns the credit balance and usage) before batch generation or batch scheduling.
 8. Connect to `https://mcp.genfeed.ai/mcp`. The server ignores the `toolsets` and `profile` query (checked against genfeedai/genfeed.ai v0.3.8), so every connection lists every tool its endpoint and the caller's role allow; the packaged URL keeps the query only so installed clients stay valid. Use `find_tools` without arguments to list the tools, with `query` to search by tool or action name, and with `name` to inspect one schema, its permissions and its credit cost. Do not guess a tool name.
 9. Before you write or generate content for a brand, call `get_context` with `action: brand_context` and `input: {brandId, contentType, platform}` and follow the `writingRules` it returns, or let `generate_text` with `action: content` write it. Where your own style or a skill disagrees with a brand rule, the brand rule wins. Do not shorten, reformat or add hashtags to the result beyond what the brand rules ask for.
+10. Before you create a video or image and the person has not named a reference, call get_insights(action=worked) with the format and show what it returns: their own best recent posts and the strongest outliers, each with its numbers. Let the person pick one as the reference. When it finds nothing, say so and offer to continue without a reference. Never copy a reference's footage or words.
 
 ## Connect
 
