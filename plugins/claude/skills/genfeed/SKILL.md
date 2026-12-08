@@ -8,7 +8,7 @@ metadata:
 
 # Genfeed for Claude
 
-Connect with browser OAuth to `https://mcp.genfeed.ai/mcp/claude`. Use the schemas actually returned by this connector. It lists ten tools, and every one but `find_tools` and `get_assets` takes an `action` plus one `input` object. Start with `get_context` (`action: account`, then `action: brands`); if onboarding is incomplete, use `setup_brand` with `action: onboard` and the user. When `get_context` with `action: organizations` lists several organizations, pass `organization` on every call.
+Connect with browser OAuth to `https://mcp.genfeed.ai/mcp/claude`. Use the schemas actually returned by this connector. It lists ten tools, and every one but `find_tools` and `get_assets` takes an `action` plus one `input` object. Start with `get_context` (`action: account`, then `action: brands`); if onboarding is incomplete, use `setup_brand` with `action: onboard` and the user.
 
 ## Content operations
 
