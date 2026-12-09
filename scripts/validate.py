@@ -38,6 +38,19 @@ WRITING_RULE_FILES = (
     'skills/genfeed/SKILL.md', 'plugins/claude/skills/genfeed/SKILL.md', 'GEMINI.md', 'rules/AGENTS.md', 'README.md',
 )
 WRITING_RULE_MARKERS = ('action: brand_context', 'writingRules')
+# The clients that can create media tell the agent to ask what worked first. This is the sentence the
+# Genfeed MCP server instructions and Genfeed Desktop carry (WHAT_WORKED_AGENT_INSTRUCTION in genfeed.ai).
+WHAT_WORKED_FILES = ('skills/genfeed/SKILL.md', 'GEMINI.md', 'rules/AGENTS.md')
+WHAT_WORKED_INSTRUCTION = (
+    'Before you create a video or image and the person has not named a reference, call get_insights(action=worked) '
+    'with the format and show what it returns: their own best recent posts and the strongest outliers, each with its numbers. '
+    'Let the person pick one as the reference. When it finds nothing, say so and offer to continue without a reference. '
+    "Never copy a reference's footage or words."
+)
+# The same clients tell the agent to show a brief before it generates (BRIEF_AGENT_INSTRUCTION in genfeed.ai).
+BRIEF_INSTRUCTION = (
+    'Before you generate a video or image, call generate_media(action=brief) with the hook, the scenes with their timing, the length, the format, the reference if there is one, and what the brand kit requires, and show the brief card. Generate nothing until the person presses Generate versions or Generate one on it. Then make each version with its own generate_media(action=media) call, call generate_media(action=versions) with the brief id and the asset ids, and let the person pick one. When they ask for one result, make one.'
+)
 SKIP = {'.git', '.venv', '__pycache__', '.worktrees', 'build'}
 
 
@@ -168,6 +181,12 @@ def validate(root=ROOT):
         text = (root / filename).read_text()
         if any(marker not in text for marker in WRITING_RULE_MARKERS):
             errors.append(f'{filename}: must tell the agent to read the brand writing rules before writing content')
+    for filename in WHAT_WORKED_FILES:
+        if WHAT_WORKED_INSTRUCTION not in (root / filename).read_text():
+            errors.append(f'{filename}: must tell the agent to ask what worked before creating, in the shared words')
+    for filename in WHAT_WORKED_FILES:
+        if BRIEF_INSTRUCTION not in (root / filename).read_text():
+            errors.append(f'{filename}: must tell the agent to show a brief before generating, in the shared words')
     logo = docs['.antigravity-plugin/plugin.json'].get('logo', '')
     if Path(logo).is_absolute() or '..' in Path(logo).parts or not (root / logo).is_file():
         errors.append('.antigravity-plugin/plugin.json: invalid logo path')
