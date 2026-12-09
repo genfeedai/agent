@@ -60,6 +60,16 @@ API key, only when the client has no OAuth. The user runs `genfeed login`, then 
 6. A scheduled create returns what to confirm and changes nothing. Show it, and after the user agrees repeat the same call with `confirmed: true`. Then read the state back with `get_content` with `action: release` and `input: {releaseId}`.
 7. `control_release` with `action: control` and `input: {releaseId, action}` (`cancel`, `pause`, `resume` or `publish-now`; resume and publish-now need confirmation, cancel and pause do not). `schedule_release` with `action: update` for edits.
 
+## Named deliverables
+
+For a named deliverable (a YouTube thumbnail, a reel, a post), look for a catalog workflow before generating from scratch.
+
+1. `find_workflows` with `action: templates` and `input: {query: "<deliverable>"}`. Each match shows its key, its inputs, its variations and a credit estimate. No match: use `generate_media`.
+2. `manage_workflow` with `action: execute` and `input: {workflowId: "<key>", variables: {...}}`. A catalog key installs the workflow into the workspace on first use and runs it in the same call; later calls reuse that copy. Execute spends credits, so tell the person the estimate first.
+3. A workflow with several branches makes every variation and charges each one. Pass `variations: 1` when the person wants a single version.
+4. To run it again on other inputs, pass `items` (Library asset ids or URLs for an image input, strings for text) and `quote: true` first to get the price of one item and of the batch without starting anything.
+5. `check_job` with `action: workflow_run` and `input: {runId}` lists each variation with its status and its Library asset id. Read the media with `get_assets`.
+
 ## Draft and generate
 
 `save_post` with `action: post` writes a draft. It has no `confirmed` flag; a pending approval is decided in the Genfeed review inbox. Copy follows hard rule 9: the writing rules from `get_context` with `action: brand_context`, or `generate_text` with `action: content`, which saves a draft and returns a `postId`. Attach media by calling `save_post` again with `input: {postId, brandId, mediaUrls}`, using hosted URLs from `generate_media`, `get_assets`, or a URL the user supplied. `save_post` with `action: article` imports reviewed HTML as an unpublished article draft; publishing it is `control_release` with `action: publish`.
