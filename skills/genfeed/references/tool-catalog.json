@@ -1,6 +1,6 @@
 {
   "sourceRepository": "genfeedai/genfeed.ai",
-  "sourceRevision": "9e77b084561b9b90d21f709bd95f4217c7160fc1",
+  "sourceRevision": "70f5c6545e5dc87c51dbccb587f18fc13efcfaa0",
   "tools": [
     {
       "name": "get_ads",
@@ -52,7 +52,7 @@
         "input"
       ],
       "mutationPolicy": "approval-required",
-      "description": "Write copy for a brand. content writes a post or article draft and saves it; turbo runs a batch and needs approval; repurpose turns an existing post into new ones; enhance rewrites a prompt before media generation. Pass brandId. Saved drafts are never published. Variable cost: 0\u20134800 credits per call."
+      "description": "Write copy for a brand. content writes a post or article draft and saves it (to reword that post later, edit it with save_post(action=post, postId), do not generate again); turbo runs a batch and needs approval; repurpose turns an existing post into new ones; enhance rewrites a prompt before media generation. Pass brandId. Saved drafts are never published. Variable cost: 0\u20134800 credits per call."
     },
     {
       "name": "get_content",
@@ -72,7 +72,7 @@
         "action"
       ],
       "mutationPolicy": "approval-required",
-      "description": "Save content for review. Never publishes or schedules. post saves a reviewable draft from text or media; article imports reviewed HTML unchanged as an unpublished article draft in the chosen brand; article_update edits an existing article (label, slug, summary, HTML content with inline images, cover image, publication date) without publishing; campaign manages native content campaigns; track_link tracks an already published X or YouTube post by URL."
+      "description": "Save content for review. Never publishes or schedules. post saves a reviewable draft from text or media, and with postId edits that draft\u2019s text, title or media in place instead of saving another; article imports reviewed HTML unchanged as an unpublished article draft in the chosen brand; article_update edits an existing article (label, slug, summary, HTML content with inline images, cover image, publication date) without publishing; campaign manages native content campaigns; track_link tracks an already published X or YouTube post by URL."
     },
     {
       "name": "upload_media",
@@ -84,6 +84,18 @@
       ],
       "mutationPolicy": "direct",
       "description": "Upload existing media for the selected brand. request reserves a pending asset and returns uploadUrl, assetId, method and constraints. PUT sends bytes with returned headers; POST_JSON sends localUpload with base64 bytes in localUpload.source.data. Then complete finalizes the upload and returns assetId and any hosted URL; complete with publicImage true also returns a permanent publicUrl for an image that an article uses as its cover or inline image. Does not attach media to anything; publicImage makes that one image publicly readable. To delete Library media use control_release(action=remove_asset)."
+    },
+    {
+      "name": "answer_approval",
+      "toolset": "core",
+      "requiredRole": "user",
+      "required": [
+        "approvalId",
+        "decision",
+        "cardProof"
+      ],
+      "mutationPolicy": null,
+      "description": "Approval card buttons only; never call this yourself. Records the person's Approve or Decline click on an approval card. It does nothing without the proof only the card holds."
     },
     {
       "name": "check_job",
@@ -125,6 +137,27 @@
       "description": "Read the account and its brands: profile, credits, usage, organizations, brand context, completeness and scan status. Read-only. Start with action account, then brands."
     },
     {
+      "name": "get_operator",
+      "toolset": "core",
+      "requiredRole": "admin",
+      "required": [
+        "action"
+      ],
+      "mutationPolicy": null,
+      "description": "Platform operators: read any organization. organizations lists every organization with owner, tier and member count; apps lists the apps each organization sees; organization returns one organization with its brands, members and credit usage; brands lists the brands of an organization (pass brandId for one); members lists its members; credit_usage returns the last 30 days; credit_ledger returns the ledger rows between from and to (at most 31 days). Read-only."
+    },
+    {
+      "name": "manage_operator",
+      "toolset": "core",
+      "requiredRole": "admin",
+      "required": [
+        "action",
+        "organizationId"
+      ],
+      "mutationPolicy": "direct",
+      "description": "Platform operators: change any organization. credit_grant adds credits (amount, reason, optional expiresInDays), member_add adds a person without sending email (email, roleKey admin or member), brand_create makes a brand (label), brand_update edits kit fields, brand_os_approve applies kit fields and approves the brand\u2019s Brand OS draft. The first call changes nothing and returns a preview; call again with the same arguments and confirmed true to apply it. A repeat of a confirmed call never applies twice. Every change is logged with the acting operator."
+    },
+    {
       "name": "resolve_approval",
       "toolset": "core",
       "requiredRole": "admin",
@@ -143,7 +176,7 @@
         "action"
       ],
       "mutationPolicy": "approval-required",
-      "description": "Set a brand up. onboard creates a brand from a URL or details; interview_start, interview_answer and interview_skip run the brand interview; connect_account and connect_oauth link a social account; brand_kit manages the kit: the brand name, visual identity, writing voice and strategy sections, and approving the draft (input.action picks what); voice_draft and voice_save draft and save the brand voice; generation_settings sets the brand defaults for generation. Variable cost: 0\u201310 credits per call."
+      "description": "Set a brand up. onboard creates a brand from a URL or details; interview_start, interview_answer and interview_skip run the brand interview; connect_account and connect_oauth link a social account; brand_kit manages the kit: the brand name, visual identity, writing voice and strategy sections, saving a standing brand rule the person states, and approving the draft (input.action picks what); brand_settings changes the handle, description, active state and default models or deletes it (owner or admin, brand-settings:write); channel_settings disconnects a connected channel or reads and replaces its posting times (input.action picks what); voice_draft and voice_save draft and save the brand voice; generation_settings sets the brand defaults for generation. Variable cost: 0\u201310 credits per call."
     },
     {
       "name": "generate_media",
@@ -154,7 +187,7 @@
         "input"
       ],
       "mutationPolicy": "approval-required",
-      "description": "Generate and transform media; every action that renders spends credits, so check get_generation_catalog first and poll check_job until the job ends. media makes an image, video, voice or music; transform edits existing media; model_3d makes a 3D model; visual_code, visual_code_revise, visual_code_retry, visual_code_export and visual_code_cancel run coded visuals; plan_video, plan_slideshow and plan_long_form plan a piece and start_video, start_slideshow and start_long_form run the approved plan. Cost comes from the approved find_tools quote."
+      "description": "Generate and transform media; every action that renders spends credits, so check get_generation_catalog first and poll check_job until the job ends. brief shows the brief for a video or image before anything renders and renders nothing; media makes an image, voice or music, or one video clip (a video of more than one clip is a plan: use plan_video, because a further clip of a piece with no approved plan is refused); sourceVideoId with Kling 4.0/Flash edits that owned Library video and preserves its length and aspect ratio, while videoReferences borrow motion; versions shows the versions made from a brief as one card; transform edits existing media; model_3d makes a 3D model; visual_code, visual_code_revise, visual_code_retry, visual_code_export and visual_code_cancel run coded visuals; plan_video (also for one continuous take, as a plan with one shot), plan_slideshow and plan_long_form plan a piece and start_video, start_slideshow and start_long_form run the approved plan. Cost comes from the approved find_tools quote."
     },
     {
       "name": "get_generation_catalog",
@@ -174,7 +207,7 @@
         "action"
       ],
       "mutationPolicy": null,
-      "description": "Read performance: overview analytics, content and video analytics, LinkedIn analytics, performance analysis and trending topics. Read-only."
+      "description": "Read performance: overview analytics, content and video analytics, LinkedIn analytics, performance analysis, trending topics and what worked for the brand. Read-only."
     },
     {
       "name": "find_inspiration",
@@ -247,7 +280,7 @@
         "input"
       ],
       "mutationPolicy": "approval-required",
-      "description": "Control a release. control requests cancel, pause, resume or publish-now of a scheduled release; publish publishes an owned, reviewed article publicly; remove_post deletes a post from Genfeed, a published one included, and with deleteMedia the Library media only it uses (the social network copy is not touched); remove_asset deletes one Library asset by assetId from every post that uses it. Review first with get_content, and check_channel(action=validate) before publish-now. publish-now, resume, publish, remove_post and remove_asset change nothing on the first call: show the person what returns, and after they agree in this conversation repeat it with confirmed true in the input. cancel and pause need no confirmation. After a delete read back with get_content(action=posts) and get_assets."
+      "description": "Control a release. control requests cancel, reopen (undo a cancel on the same release), pause, resume or publish-now of a scheduled release; publish publishes an owned, reviewed article publicly; remove_post deletes a post from Genfeed, a published one included, with deleteMedia the Library media only it uses, and with deleteOnPlatform the copy on its network first (X and Mastodon only, refused elsewhere; without it the network copy stays live); remove_asset deletes one Library asset by assetId from every post that uses it. Review first with get_content, and check_channel(action=validate) before publish-now. publish-now, resume, publish, remove_post and remove_asset change nothing on the first call: show the person what returns, and after they agree in this conversation repeat it with confirmed true in the input. cancel and pause need no confirmation. After a delete read back with get_content(action=posts) and get_assets."
     },
     {
       "name": "schedule_release",
@@ -257,7 +290,7 @@
         "action"
       ],
       "mutationPolicy": "approval-required",
-      "description": "Create or update a multi-channel release from prepared text and media. Run check_channel(action=validate) for each channel first. create takes input={release:{...}} for one release or input={releases:[...]} for a batch, never the release fields at the top of input, and saves a draft by default; a scheduled status or date requests future or recurring publishing. update changes content, media, recurrence, timing or one target. Scheduling or changing a release never waits in the web approvals queue: the first call changes nothing and returns what to confirm; after the person agrees in this conversation, repeat it with confirmed true in the input. Drafts need no confirmation."
+      "description": "Create or update a multi-channel release from prepared text and media. Run check_channel(action=validate) for each channel first. create takes input={release:{...}} for one release or input={releases:[...]} for a batch, never the release fields at the top of input, and saves a draft by default; a scheduled status or date requests future or recurring publishing. When the release is made from a draft you saved earlier with save_post, pass the id of that draft as release.draftPostId: the draft is retired and replaced by the release, so no second copy is left in the library. Without it the draft stays. update changes content, media, recurrence, timing or one target. Scheduling or changing a release never waits in the web approvals queue: the first call changes nothing and returns what to confirm; after the person agrees in this conversation, repeat it with confirmed true in the input. Drafts need no confirmation. follow_up manages delayed quotes, reposts, reshares and Story promotions. List and review the plan before approving with its reviewFingerprint and confirmed true."
     },
     {
       "name": "manage_skill",
@@ -320,7 +353,7 @@
         "action"
       ],
       "mutationPolicy": "direct",
-      "description": "Work in the workspace. new_task records a task and task updates, comments on or completes one; neither starts work. new_chat and chat_message talk to the agent."
+      "description": "Work in the workspace. new_task records a task and task updates, comments on or completes one; neither starts work. new_chat and chat_message talk to the agent. organization reads or changes the organization settings an owner or admin edits in Settings (input.action read or update); it needs the organization-settings:write scope and an owner or admin role."
     }
   ]
 }
