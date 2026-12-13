@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Tell the agent to show a brief before it generates a video or image: `generate_media` with `action: brief` shows the hook, the scenes with their timing, the length, the format, the reference and what the brand kit requires, and nothing is generated until the person presses a generate button; each version is then made with its own `generate_media` call and `action: versions` shows them as one card to pick from. Added to the combined skill (hard rule 11), `GEMINI.md` and `rules/AGENTS.md`, in the words the Genfeed MCP server and Genfeed Desktop use. Hold the merge until the genfeed.ai release that adds the `brief` and `versions` actions.
+- Tell the agent to ask what worked for the brand before it creates a video or image: `get_insights` with `action: worked` returns the brand's own best recent posts and the strongest outliers with their numbers, the person picks one as the reference, and with nothing found the agent offers to continue without one. Added to the combined skill (hard rule 10), `GEMINI.md` and `rules/AGENTS.md`. The sentence is the one the Genfeed MCP server and Genfeed Desktop use, word for word. Hold the merge until the genfeed.ai release that adds the `worked` action.
 - The `tool-snapshot` workflow now refreshes the snapshot itself: when it is behind the latest genfeed.ai release it checks out that tag, runs `scripts/refresh_tools.py` and opens or updates one pull request from `automation/tool-snapshot`. The job stays red, with the same message, until the snapshot on main matches the release.
 - Record in `submissions/directories.md` that the OpenAI plugin is in review (package 0.1.14).
 

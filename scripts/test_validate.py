@@ -53,6 +53,24 @@ class PackageValidationTests(unittest.TestCase):
                 self.assertIn(f'{name}: must tell the agent to read the brand writing rules before writing content', validate(self.root))
                 path.write_text(original)
 
+    def test_what_worked_missing_from_a_client_rejected(self):
+        for name in ('skills/genfeed/SKILL.md', 'GEMINI.md', 'rules/AGENTS.md'):
+            with self.subTest(name=name):
+                path = self.root / name
+                original = path.read_text()
+                path.write_text(original.replace('get_insights(action=worked)', 'get_insights'))
+                self.assertIn(f'{name}: must tell the agent to ask what worked before creating, in the shared words', validate(self.root))
+                path.write_text(original)
+
+    def test_brief_missing_from_a_client_rejected(self):
+        for name in ('skills/genfeed/SKILL.md', 'GEMINI.md', 'rules/AGENTS.md'):
+            with self.subTest(name=name):
+                path = self.root / name
+                original = path.read_text()
+                path.write_text(original.replace('generate_media(action=brief)', 'generate_media'))
+                self.assertIn(f'{name}: must tell the agent to show a brief before generating, in the shared words', validate(self.root))
+                path.write_text(original)
+
     def test_claude_skill_null_metadata_rejected(self):
         path = self.root / 'plugins/claude/skills/genfeed/SKILL.md'
         path.write_text(path.read_text().replace('metadata:\n  version: "0.1.17"', 'metadata: null'))
