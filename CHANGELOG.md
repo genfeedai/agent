@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.18 — 2026-12-19
 
+- Use the shared Genfeed app tile for the Claude plugin icon, `assets/icon-512.png` and `assets/logo.jpg`: the white G at 59% of the width on plain `#000000`, rendered from the SVG. The mark itself is unchanged.
 - The `tool-snapshot` workflow now refreshes the snapshot itself: when it is behind the latest genfeed.ai release it checks out that tag, runs `scripts/refresh_tools.py` and opens or updates one pull request from `automation/tool-snapshot`. The job stays red, with the same message, until the snapshot on main matches the release.
 - Record in `submissions/directories.md` that the OpenAI plugin is in review (package 0.1.14).
 
