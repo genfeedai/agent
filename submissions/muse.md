@@ -40,21 +40,22 @@ Meta does not answer status messages; the portal shows the review status.
 
 ## Tool classification (proposal)
 
-Derived from the tool snapshot's `mutationPolicy` for genfeedai/genfeed.ai v0.3.8 (catalog revision
-`9e77b08`). `resolve_approval` is staff-only and is not part of what Muse should list. A tool that mixes
-reads and writes is classified as a write (guidelines §3.2). The marks are a proposal: check each
+Derived from the tool snapshot's `mutationPolicy` for genfeedai/genfeed.ai v0.3.33 (catalog revision
+`a1b5096`). Four tools are left out because Muse should not list them: `resolve_approval` (owners and
+admins), `get_operator` and `manage_operator` (platform operators), and `answer_approval` (approval card
+buttons only, never called by an assistant). A tool that mixes reads and writes is classified as a write (guidelines §3.2). The marks are a proposal: check each
 tool's actions against the live scan before submitting, and mark a tool sensitive when in doubt.
 
 | Tool | Toolset | Class | Required role | Note |
 | --- | --- | --- | --- | --- |
 | `get_ads` | ads | Read | user |  |
+| `manage_ads` | ads | Write, sensitive | user | Changes campaigns in a connected Meta ad account, so it can change live spend. Needs an owner or admin; every change waits for approval. |
 | `create_brand_from_url` | brand | Write | admin | Admin role only; creates a brand from a website. |
-| `get_video_projects` | clipper | Read | user |  |
 | `run_video_project` | clipper | Write, sensitive | user | Spends credits and renders video. |
 | `generate_text` | content | Write | user | Generates copy and saves a draft. |
-| `get_content` | content | Read | user |  |
+| `get_content` | content | Read | user | Includes clip and editor video projects. |
 | `save_post` | content | Write | user | Saves a draft; never publishes. |
-| `upload_media` | content | Write | user | Adds a file to the Library. |
+| `upload_media` | content | Write, sensitive | user | Adds files to the Library and organizes them; can make an image public. Trashing files and deleting folders wait for approval. |
 | `check_job` | core | Read | user |  |
 | `find_tools` | core | Read | user |  |
 | `get_assets` | core | Read | user |  |
@@ -69,8 +70,8 @@ tool's actions against the live scan before submitting, and mark a tool sensitiv
 | `get_knowledge` | knowledge | Read | user |  |
 | `manage_knowledge` | knowledge | Write | user | Adds or removes brand knowledge. |
 | `check_channel` | scheduler | Read | user |  |
-| `control_release` | scheduler | Write, sensitive | user | Cancels, pauses or publishes a scheduled release. |
-| `schedule_release` | scheduler | Write, sensitive | user | Publishes to a social channel. Two steps: the first call changes nothing and returns what to confirm; `confirmed: true` only after the person agrees. |
+| `control_release` | scheduler | Write, sensitive | user | Cancels, pauses or publishes a scheduled release; edits or deletes posts; deletes or moves Library media; sends newsletters after approval. |
+| `schedule_release` | scheduler | Write, sensitive | user | Publishes to a social channel. Two steps: the first call changes nothing and returns what to confirm; `confirmed: true` only after the person agrees. YouTube is available only in the Genfeed app. |
 | `manage_skill` | skills-pro | Write | user | Installs or edits skills. |
 | `manage_social` | social-inbox | Write, sensitive | user | Replies or sends messages as the connected account. |
 | `find_workflows` | workflows | Read | user |  |
