@@ -35,7 +35,7 @@ Meta does not answer status messages; the portal shows the review status.
 | MCP endpoint | `https://mcp.genfeed.ai/mcp` |
 | Authentication | OAuth 2.0 with dynamic client registration; no API key and no shared secret |
 | Documentation | https://github.com/genfeedai/agent#readme and the table below |
-| Access restrictions | Genfeed account required; free credits at signup, paid plans for more; no regional restriction declared |
+| Access restrictions | Genfeed account required. Setting up a brand is free; there are no free credits. Generating and publishing start with a first payment: $5, which buys $10 of credits, or a plan. No regional restriction declared |
 | Environment | Production. Use a dedicated review workspace, not customer data |
 
 ## Tool classification (proposal)
