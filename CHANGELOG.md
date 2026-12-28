@@ -2,8 +2,12 @@
 
 ## Unreleased
 
-- Tell the agent to show a brief before it generates a video or image: `generate_media` with `action: brief` shows the hook, the scenes with their timing, the length, the format, the reference and what the brand kit requires, and nothing is generated until the person presses a generate button; each version is then made with its own `generate_media` call and `action: versions` shows them as one card to pick from. Added to the combined skill (hard rule 11), `GEMINI.md` and `rules/AGENTS.md`, in the words the Genfeed MCP server and Genfeed Desktop use. Hold the merge until the genfeed.ai release that adds the `brief` and `versions` actions.
-- Tell the agent to ask what worked for the brand before it creates a video or image: `get_insights` with `action: worked` returns the brand's own best recent posts and the strongest outliers with their numbers, the person picks one as the reference, and with nothing found the agent offers to continue without one. Added to the combined skill (hard rule 10), `GEMINI.md` and `rules/AGENTS.md`. The sentence is the one the Genfeed MCP server and Genfeed Desktop use, word for word. Hold the merge until the genfeed.ai release that adds the `worked` action.
+- Tell the agent to show a brief before it generates a video or image: `generate_media` with `action: brief` shows the card and nothing is generated until the person presses a generate button. Each version is then its own `generate_media` call with the `briefId`, and `action: versions` shows them as one card to pick from. A video of more than one clip needs an approved plan (`plan_video`, then `start_video`). Added to the combined skill (hard rule 11), `GEMINI.md` and `rules/AGENTS.md`, word for word as in the Genfeed MCP server instructions of genfeed.ai v0.3.41.
+- Tell the agent to ask what worked for the brand before it creates a video or image: `get_insights` with `action: worked` returns the brand's own best recent posts and the strongest outliers with their numbers, and the person picks one as the reference. With nothing found, the agent offers to continue without one. Added to the combined skill (hard rule 10), `GEMINI.md` and `rules/AGENTS.md`, in the same shared words.
+
+## 0.1.18 — 2026-12-19
+
+- Use the shared Genfeed app tile for the Claude plugin icon, `assets/icon-512.png` and `assets/logo.jpg`: the white G at 59% of the width on plain `#000000`, rendered from the SVG. The mark itself is unchanged.
 - The `tool-snapshot` workflow now refreshes the snapshot itself: when it is behind the latest genfeed.ai release it checks out that tag, runs `scripts/refresh_tools.py` and opens or updates one pull request from `automation/tool-snapshot`. The job stays red, with the same message, until the snapshot on main matches the release.
 - Record in `submissions/directories.md` that the OpenAI plugin is in review (package 0.1.14).
 

@@ -49,7 +49,7 @@ WHAT_WORKED_INSTRUCTION = (
 )
 # The same clients tell the agent to show a brief before it generates (BRIEF_AGENT_INSTRUCTION in genfeed.ai).
 BRIEF_INSTRUCTION = (
-    'Before you generate a video or image, call generate_media(action=brief) with the hook, the scenes with their timing, the length, the format, the reference if there is one, and what the brand kit requires, and show the brief card. Generate nothing until the person presses Generate versions or Generate one on it. Then make each version with its own generate_media(action=media) call, call generate_media(action=versions) with the brief id and the asset ids, and let the person pick one. When they ask for one result, make one.'
+    "Before generating a video or image, call generate_media(action=brief) with the hook, scenes with timing, length, format, reference if any, and the brand kit's requirements, and show the card. Generate nothing until the person presses Generate versions or Generate one. Then make each version with its own generate_media(action=media) call with briefId, call generate_media(action=versions) with the brief id and asset ids, and let the person pick one. For one result, make one. A video of more than one clip is a plan (plan_video, then start_video); a further clip with no approved plan is refused."
 )
 SKIP = {'.git', '.venv', '__pycache__', '.worktrees', 'build'}
 

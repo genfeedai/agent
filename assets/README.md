@@ -2,7 +2,7 @@
 
 Existing Genfeed artwork, reused without modification:
 
-- `logo.jpg`: 500 × 500 JPEG from https://cdn.genfeed.ai/assets/branding/logo.jpg, retrieved 2026-09-23.
+- `logo.jpg`: the Genfeed app tile as a 500 × 500 JPEG, white G at 59% of the width on plain `#000000`. Rendered from `genfeedai/genfeed.ai`, `scripts/brand/app-tile.svg`, source commit `1d9186da15`, like the two PNGs below.
 - `../plugins/claude/.claude-plugin/icon.png`: the Genfeed mark as a 512 × 512 PNG, white G on a plain full-bleed black square with no rounded corners. Same file as `icon-512.png`.
 - `logo.svg`: Genfeed mark from `genfeedai/genfeed.ai`, `apps/app/public/logo.svg`, source commit `206ed91757`.
 

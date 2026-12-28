@@ -7,7 +7,7 @@ description: >-
   a pending Genfeed approval.
 license: MIT
 metadata:
-  version: "0.1.17"
+  version: "0.1.18"
 ---
 
 # Genfeed
@@ -28,7 +28,7 @@ Every tool except `find_tools`, `get_assets` and `resolve_approval` takes an `ac
 8. Connect to `https://mcp.genfeed.ai/mcp`. The server ignores the `toolsets` and `profile` query (checked against genfeedai/genfeed.ai v0.3.8), so every connection lists every tool its endpoint and the caller's role allow; the packaged URL keeps the query only so installed clients stay valid. Use `find_tools` without arguments to list the tools, with `query` to search by tool or action name, and with `name` to inspect one schema, its permissions and its credit cost. Do not guess a tool name.
 9. Before you write or generate content for a brand, call `get_context` with `action: brand_context` and `input: {brandId, contentType, platform}` and follow the `writingRules` it returns, or let `generate_text` with `action: content` write it. Where your own style or a skill disagrees with a brand rule, the brand rule wins. Do not shorten, reformat or add hashtags to the result beyond what the brand rules ask for.
 10. Before you create a video or image and the person has not named a reference, call get_insights(action=worked) with the format and show what it returns: their own best recent posts and the strongest outliers, each with its numbers. Let the person pick one as the reference. When it finds nothing, say so and offer to continue without a reference. Never copy a reference's footage or words.
-11. Before you generate a video or image, call generate_media(action=brief) with the hook, the scenes with their timing, the length, the format, the reference if there is one, and what the brand kit requires, and show the brief card. Generate nothing until the person presses Generate versions or Generate one on it. Then make each version with its own generate_media(action=media) call, call generate_media(action=versions) with the brief id and the asset ids, and let the person pick one. When they ask for one result, make one.
+11. Before generating a video or image, call generate_media(action=brief) with the hook, scenes with timing, length, format, reference if any, and the brand kit's requirements, and show the card. Generate nothing until the person presses Generate versions or Generate one. Then make each version with its own generate_media(action=media) call with briefId, call generate_media(action=versions) with the brief id and asset ids, and let the person pick one. For one result, make one. A video of more than one clip is a plan (plan_video, then start_video); a further clip with no approved plan is refused.
 
 ## Connect
 
@@ -61,6 +61,16 @@ API key, only when the client has no OAuth. The user runs `genfeed login`, then 
 5. `schedule_release` with `action: create` and `input: {release: {title, baseContent, timezone, targets: [{credentialId, platform}]}}`, or `input: {releases: [...]}` for a batch of one post per channel; never put the release fields at the top of `input`. Leave `status` as `draft` unless the user asked to schedule, and pass `scheduledDate` (ISO 8601 with offset) for a scheduled one.
 6. A scheduled create returns what to confirm and changes nothing. Show it, and after the user agrees repeat the same call with `confirmed: true`. Then read the state back with `get_content` with `action: release` and `input: {releaseId}`.
 7. `control_release` with `action: control` and `input: {releaseId, action}` (`cancel`, `pause`, `resume` or `publish-now`; resume and publish-now need confirmation, cancel and pause do not). `schedule_release` with `action: update` for edits.
+
+## Named deliverables
+
+For a named deliverable (a YouTube thumbnail, a reel, a post), look for a catalog workflow before generating from scratch.
+
+1. `find_workflows` with `action: templates` and `input: {query: "<deliverable>"}`. Each match shows its key, its inputs, its variations and a credit estimate. No match: use `generate_media`.
+2. `manage_workflow` with `action: execute` and `input: {workflowId: "<key>", variables: {...}}`. A catalog key installs the workflow into the workspace on first use and runs it in the same call; later calls reuse that copy. Execute spends credits, so tell the person the estimate first.
+3. A workflow with several branches makes every variation and charges each one. Pass `variations: 1` when the person wants a single version.
+4. To run it again on other inputs, pass `items` (Library asset ids or URLs for an image input, strings for text) and `quote: true` first to get the price of one item and of the batch without starting anything.
+5. `check_job` with `action: workflow_run` and `input: {runId}` lists each variation with its status and its Library asset id. Read the media with `get_assets`.
 
 ## Draft and generate
 

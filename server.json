@@ -3,7 +3,7 @@
   "name": "ai.genfeed/genfeed",
   "title": "Genfeed",
   "description": "Create, review, schedule and publish on-brand posts, images, videos and articles with Genfeed.",
-  "version": "0.3.10",
+  "version": "0.3.14",
   "websiteUrl": "https://genfeed.ai",
   "repository": {
     "url": "https://github.com/genfeedai/genfeed.ai",
