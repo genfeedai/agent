@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.19 — 2026-12-30
+
+- Claude plugin: restore the icon of the published 0.1.9 (`icon.jpg`, byte for byte) in place of `icon.png`, because the directory scan refused the changed image in 0.1.18. `assets/logo.jpg` is restored to the same file. `assets/icon-512.png` (Codex and Antigravity) is unchanged.
+
 - Tell the agent to show a brief before it generates a video or image: `generate_media` with `action: brief` shows the card and nothing is generated until the person presses a generate button. Each version is then its own `generate_media` call with the `briefId`, and `action: versions` shows them as one card to pick from. A video of more than one clip needs an approved plan (`plan_video`, then `start_video`). Added to the combined skill (hard rule 11), `GEMINI.md` and `rules/AGENTS.md`, word for word as in the Genfeed MCP server instructions of genfeed.ai v0.3.41.
 - Tell the agent to ask what worked for the brand before it creates a video or image: `get_insights` with `action: worked` returns the brand's own best recent posts and the strongest outliers with their numbers, and the person picks one as the reference. With nothing found, the agent offers to continue without one. Added to the combined skill (hard rule 10), `GEMINI.md` and `rules/AGENTS.md`, in the same shared words.
 
