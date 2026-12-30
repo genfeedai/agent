@@ -1,6 +1,6 @@
 {
   "sourceRepository": "genfeedai/genfeed.ai",
-  "sourceRevision": "cd14471d6eed1dafff2939a10de0fe60442c96e2",
+  "sourceRevision": "3f8e157101a0e0d6472801a554d96e449f759bcb",
   "tools": [
     {
       "name": "get_ads",
@@ -21,7 +21,7 @@
         "input"
       ],
       "mutationPolicy": "approval-required",
-      "description": "Change ads in a connected Meta ad account. Needs the admin scope and an owner or admin. meta_update_campaign, meta_update_adset and meta_update_ad rename, pause or change a budget. Every change waits for approval. Supply only what changes. Budgets use the account currency and can change live spend. Only PAUSED is accepted as a status; omit it to keep the current delivery. Read the current values first with get_ads. meta_create_draft creates a paused campaign from Library images or videos; ask the user which special ad category applies before calling it."
+      "description": "Change ads in a connected Meta ad account. Needs the admin scope and an owner or admin. meta_update_campaign, meta_update_adset and meta_update_ad rename, pause or change a budget. Every change waits for approval. Supply only what changes. Budgets use the account currency and can change live spend. Only PAUSED is accepted as a status; omit it to keep the current delivery. Read the current values first with get_ads. meta_create_draft creates a paused campaign from Library images or videos; ask the user for the goal, sales or traffic, and which special ad category applies before calling it."
     },
     {
       "name": "create_brand_from_url",
@@ -259,7 +259,7 @@
         "action"
       ],
       "mutationPolicy": "direct",
-      "description": "Change a brand's Knowledge. capture saves a page, document, feed, media or text and ingests it; assign_purpose changes a source's purpose (Brand Truth, Inspiration, Research) or hides it from retrieval; archive removes a source from retrieval for good; retry requeues a failed ingestion. Pass brandId when the connection has no selected brand."
+      "description": "Change a brand's Knowledge. capture saves a page, document, feed, media or text and ingests it; assign_purpose changes a source's purpose (Brand Truth, Inspiration, Research) or hides it from retrieval; archive removes a source from retrieval for good; retry requeues a failed ingestion. Name the brand with input.brandId when the organization has several; a call without it is refused with the list."
     },
     {
       "name": "check_channel",
