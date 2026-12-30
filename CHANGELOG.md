@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.20 — 2026-12-30
+
+- Claude plugin: put the app-tile icon of 0.1.18 (`icon.png`) and the matching `assets/logo.jpg` back. The 0.1.19 restore of the older icon is reverted.
+
 ## 0.1.19 — 2026-12-30
 
 - Claude plugin: restore the icon of the published 0.1.9 (`icon.jpg`, byte for byte) in place of `icon.png`, because the directory scan refused the changed image in 0.1.18. `assets/logo.jpg` is restored to the same file. `assets/icon-512.png` (Codex and Antigravity) is unchanged.
