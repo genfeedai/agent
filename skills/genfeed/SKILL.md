@@ -25,18 +25,18 @@ Every tool except `find_tools`, `get_assets` and `resolve_approval` takes an `ac
 5. Media comes from `generate_media` with `action: media` and `input.type` set to `image`, `video`, `voice`, `music` or `avatar`, or from a URL the user already has. Inspect `get_generation_catalog` with `action: options` (pass `input.type` for a credit estimate) before choosing models, settings or a credit budget, and poll `check_job` with `action: job` and `input: {jobId}` until the job ends. Local-file uploads use `upload_media` with `action: request` and the file details in `input`, transfer bytes to the returned upload URL using its method and headers (`PUT` for bytes or `POST_JSON` for `localUpload` with base64 bytes in `localUpload.source.data`), then `upload_media` with `action: complete` and `input: {assetId}`; never invent an asset ID or URL.
 6. A pending approval is the user's decision. It is decided in the Genfeed review inbox, never by the agent. `resolve_approval` is listed only on the staff endpoint (`/mcp/admin`); a standard connection does not list it, so do not look for it or work around its absence. Tell the user an approval is pending, with its link or ID, and stop. Never claim that a pending action has completed.
 7. Call `get_context` with `action: account` (it returns the credit balance and usage) before batch generation or batch scheduling.
-8. Connect to `https://mcp.genfeed.ai/mcp`. The server ignores the `toolsets` and `profile` query (checked against genfeedai/genfeed.ai v0.3.8), so every connection lists every tool its endpoint and the caller's role allow; the packaged URL keeps the query only so installed clients stay valid. Use `find_tools` without arguments to list the tools, with `query` to search by tool or action name, and with `name` to inspect one schema, its permissions and its credit cost. Do not guess a tool name.
+8. Connect to `https://mcp.genfeed.ai/mcp`. The server ignores the `toolsets` and `profile` query (checked against genfeedai/genfeed.ai v0.3.8), so every connection lists every tool its endpoint and the caller's role allow, and a client installed with the older URL keeps working. Use `find_tools` without arguments to list the tools, with `query` to search by tool or action name, and with `name` to inspect one schema, its permissions and its credit cost. Do not guess a tool name.
 9. Before you write or generate content for a brand, call `get_context` with `action: brand_context` and `input: {brandId, contentType, platform}` and follow the `writingRules` it returns, or let `generate_text` with `action: content` write it. Where your own style or a skill disagrees with a brand rule, the brand rule wins. Do not shorten, reformat or add hashtags to the result beyond what the brand rules ask for.
 10. Before you create a video or image and the person has not named a reference, call get_insights(action=worked) with the format and show what it returns: their own best recent posts and the strongest outliers, each with its numbers. Let the person pick one as the reference. When it finds nothing, say so and offer to continue without a reference. Never copy a reference's footage or words.
 11. Before generating a video or image, call generate_media(action=brief) with the hook, scenes with timing, length, format, reference if any, and the brand kit's requirements, and show the card. Generate nothing until the person presses Generate versions or Generate one. Then make each version with its own generate_media(action=media) call with briefId, call generate_media(action=versions) with the brief id and asset ids, and let the person pick one. For one result, make one. A video of more than one clip is a plan (plan_video, then start_video); a further clip with no approved plan is refused.
 
 ## Connect
 
-Streamable HTTP. Preferred URL:
+Streamable HTTP:
 
-`https://mcp.genfeed.ai/mcp?toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding`
+`https://mcp.genfeed.ai/mcp`
 
-The server lists the same tools with or without the query; `find_tools` tells you what the connected endpoint serves.
+`find_tools` tells you what the connected endpoint serves.
 
 ## Library and missing tools
 

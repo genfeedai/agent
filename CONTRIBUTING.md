@@ -28,7 +28,7 @@ playbook/setup/acceptance instructions and worksheet metadata drift.
 
 Use root `plugin.json` version as the authority. Update all client versions,
 marketplace versions, `server.json`, skill `metadata.version`, and CHANGELOG together.
-Standard client manifests use the shared URL, including `brand` and `onboarding` toolsets.
+Standard client manifests use the shared URL `https://mcp.genfeed.ai/mcp`, with no query.
 Grok discovers root `.mcp.json`; Codex and other portable hosts discover `mcp.json`.
 Claude loads only `plugins/claude/.mcp.json`, which uses the dedicated `/mcp/claude` OAuth resource.
 Cursor's native manifest points to `.cursor-plugin/mcp.json`.

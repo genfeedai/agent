@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Install from `https://mcp.genfeed.ai/mcp` in every manifest and instruction. The `toolsets` query is gone: the server ignored it. Clients installed with the older URL keep working. `scripts/validate.py` refuses the query.
+
 ## 0.1.20 — 2026-12-30
 
 - Claude plugin: put the app-tile icon of 0.1.18 (`icon.png`) and the matching `assets/logo.jpg` back. The 0.1.19 restore of the older icon is reverted.

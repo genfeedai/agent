@@ -8,12 +8,11 @@ skill and client manifests. The hosted MCP server lives in
 ## Connect
 
 ```text
-https://mcp.genfeed.ai/mcp?toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding
+https://mcp.genfeed.ai/mcp
 ```
 
 Use Streamable HTTP and sign in with Genfeed OAuth when prompted. A Genfeed account,
-workspace access and sufficient credits for paid generation are required. The server lists every tool your endpoint and role allow and ignores the `toolsets` query, which the
-packaged URL keeps so installed clients stay valid. Tool availability
+workspace access and sufficient credits for paid generation are required. The server lists every tool your endpoint and role allow. Tool availability
 depends on the deployed server and your role; counts are not fixed.
 
 OAuth opens a browser for authorization. Social-channel linking also requires the
@@ -43,7 +42,7 @@ claude mcp add --transport http genfeed --scope user https://mcp.genfeed.ai/mcp/
 Until a marketplace listing is approved, add this server to Cursor's MCP settings:
 
 ```json
-{"mcpServers":{"genfeed":{"url":"https://mcp.genfeed.ai/mcp?toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding"}}}
+{"mcpServers":{"genfeed":{"url":"https://mcp.genfeed.ai/mcp"}}}
 ```
 
 Complete OAuth when prompted. This config connects tools; it does not install the
@@ -72,7 +71,7 @@ Refresh/restart the supported desktop client, select the Genfeed source in Plugi
 and install Genfeed. Registration alone does not install it. Direct MCP-only setup:
 
 ```bash
-codex mcp add genfeed --url "https://mcp.genfeed.ai/mcp?toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding"
+codex mcp add genfeed --url "https://mcp.genfeed.ai/mcp"
 codex mcp login genfeed
 ```
 
