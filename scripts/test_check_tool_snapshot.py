@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from check_tool_snapshot import check, write_outputs
+from refresh_tools import recorded_revision
 
 RELEASE_SHA = 'a' * 40
 OLD_SHA = 'b' * 40
@@ -39,6 +40,13 @@ class ToolSnapshotDriftTests(unittest.TestCase):
         self.assertIn(OLD_SHA, message)
         self.assertIn(RELEASE_SHA, message)
         self.assertEqual(tag, 'v9.9.9')
+
+    def test_a_release_with_the_same_tools_leaves_the_snapshot_alone(self):
+        previous = {'sourceRevision': OLD_SHA, 'tools': [{'name': 'get_ads', 'description': 'Read ads.'}]}
+        reworded = [{'name': 'get_ads', 'description': 'Read ads and spend.'}]
+        self.assertEqual(recorded_revision(RELEASE_SHA, previous['tools'], previous), OLD_SHA)
+        self.assertEqual(recorded_revision(RELEASE_SHA, reworded, previous), RELEASE_SHA)
+        self.assertEqual(recorded_revision(RELEASE_SHA, [], {'sourceRevision': None, 'tools': []}), RELEASE_SHA)
 
     def test_outputs_are_one_line_each(self):
         with tempfile.TemporaryDirectory() as temp:

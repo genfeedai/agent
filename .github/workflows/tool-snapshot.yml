@@ -2,8 +2,9 @@ name: tool-snapshot
 
 # Daily: compare the tool snapshot with the latest genfeed.ai release. When it is
 # behind, regenerate it from that release tag and open (or update) one pull
-# request. The job stays red until the snapshot on main matches the release, so
-# a refresh that nobody has merged is still visible.
+# request. A release with the same tools needs none. Otherwise the job stays red
+# until the snapshot on main matches the release, so a refresh that nobody has
+# merged is still visible.
 on:
   schedule:
     - cron: '17 6 * * *'
@@ -67,12 +68,14 @@ jobs:
           set -o pipefail
           python3 scripts/refresh_tools.py main-repo | tee refresh.log
       - name: Open or update the pull request
+        id: refresh
         if: steps.check.outcome == 'failure' && steps.check.outputs.tag != ''
         env:
           TAG: ${{ steps.check.outputs.tag }}
         run: |
           if git diff --quiet -- skills/genfeed/references submissions/tool-acceptance.csv; then
-            echo "The refresh changed nothing; not opening a pull request."
+            echo "The release has the same tools as the snapshot; not opening a pull request."
+            echo 'unchanged=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -99,10 +102,11 @@ jobs:
           else
             gh pr create --base main --head "$BRANCH" --title "chore: refresh the tool snapshot for genfeed.ai $TAG" --body-file pr-body.md
           fi
-          # Pushes made with the workflow token do not start other workflows.
+          # Pushes made with the workflow token do not start other workflows. The
+          # pull request's own run waits until a maintainer starts it.
           gh workflow run validate.yml --ref "$BRANCH"
       - name: Stay red until main matches the release
-        if: steps.check.outcome == 'failure'
+        if: steps.check.outcome == 'failure' && steps.refresh.outputs.unchanged != 'true'
         env:
           MESSAGE: ${{ steps.check.outputs.message || 'The snapshot check failed before it could compare; see its log.' }}
         run: |
