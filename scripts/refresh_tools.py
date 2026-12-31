@@ -52,11 +52,19 @@ def sync_acceptance(catalog, path):
         writer.writerows(rows)
 
 
-def tool_names(path):
+def read_catalog(path):
     try:
-        return {tool['name'] for tool in json.loads(path.read_text())['tools']}
+        catalog = json.loads(path.read_text())
+        return {'sourceRevision': catalog['sourceRevision'], 'tools': catalog['tools']}
     except (OSError, ValueError, KeyError):
-        return set()
+        return {'sourceRevision': None, 'tools': []}
+
+
+def recorded_revision(revision, tools, previous):
+    """Keep the old revision when a commit left every tool as it was, so there is nothing to merge."""
+    if previous['sourceRevision'] and tools == previous['tools']:
+        return previous['sourceRevision']
+    return revision
 
 
 def refresh(monorepo):
@@ -83,9 +91,14 @@ def refresh(monorepo):
         'description': tool['description'],
     } for tool in definitions]
     tools.sort(key=lambda tool: (tool['toolset'], tool['name']))
-    catalog = {'sourceRepository': 'genfeedai/genfeed.ai', 'sourceRevision': revision, 'tools': tools}
     reference = ROOT / 'skills/genfeed/references'
-    before = tool_names(reference / 'tool-catalog.json')
+    previous = read_catalog(reference / 'tool-catalog.json')
+    catalog = {
+        'sourceRepository': 'genfeedai/genfeed.ai',
+        'sourceRevision': recorded_revision(revision, tools, previous),
+        'tools': tools,
+    }
+    before = {tool['name'] for tool in previous['tools']}
     (reference / 'tool-catalog.json').write_text(json.dumps(catalog, indent=2) + '\n')
     (reference / 'tools.md').write_text(render_tools(catalog))
     sync_acceptance(catalog, ROOT / 'submissions/tool-acceptance.csv')
