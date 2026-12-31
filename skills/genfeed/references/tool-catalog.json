@@ -1,6 +1,6 @@
 {
   "sourceRepository": "genfeedai/genfeed.ai",
-  "sourceRevision": "3f8e157101a0e0d6472801a554d96e449f759bcb",
+  "sourceRevision": "c8ee30f902844bccf00edda3211d06711128e404",
   "tools": [
     {
       "name": "get_ads",

@@ -1,7 +1,7 @@
 # Genfeed MCP tools
 
 Generated from the assembled curated MCP catalog in `genfeedai/genfeed.ai`.
-Source actions revision: `3f8e157101a0e0d6472801a554d96e449f759bcb`.
+Source actions revision: `c8ee30f902844bccf00edda3211d06711128e404`.
 
 Count: 34. Toolsets: ads, brand, clipper, content, core, generation, insights, inspiration, knowledge, scheduler, skills-pro, social-inbox, workflows, workspace.
 
