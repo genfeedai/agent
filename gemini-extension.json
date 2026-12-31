@@ -4,7 +4,7 @@
   "description": "Genfeed playbook and hosted MCP server for brands, content, generation, scheduling, and analytics.",
   "mcpServers": {
     "genfeed": {
-      "httpUrl": "https://mcp.genfeed.ai/mcp?toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding"
+      "httpUrl": "https://mcp.genfeed.ai/mcp"
     }
   },
   "contextFileName": "GEMINI.md"

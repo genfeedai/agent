@@ -164,8 +164,8 @@ def validate(root=ROOT):
     parsed = urlsplit(expected_url)
     if parsed.scheme != 'https' or parsed.netloc != 'mcp.genfeed.ai' or parsed.path != '/mcp':
         errors.append('mcp.json: unexpected public MCP endpoint')
-    if parsed.query != 'toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding':
-        errors.append('mcp.json: distribution toolset profile changed')
+    if parsed.query:
+        errors.append('mcp.json: install URL must have no query; the server ignores it')
     connectors = [
         docs['.mcp.json']['mcpServers']['genfeed'],
         docs['.cursor-plugin/mcp.json']['mcpServers']['genfeed'],
@@ -232,8 +232,8 @@ def validate(root=ROOT):
                     if Path(path).is_absolute() or '..' in Path(path).parts or not target.is_relative_to(root.resolve()) or not target.exists():
                         errors.append(f'{filename}: invalid component path {path}')
     for filename in ['README.md', 'llms-install.md', 'skills/genfeed/SKILL.md', 'GEMINI.md', 'submissions/form-copy.md']:
-        urls = [u for u in URL_PATTERN.findall((root / filename).read_text()) if u.startswith('https://mcp.genfeed.ai/mcp?')]
-        if not urls or any(u != expected_url for u in urls):
+        urls = [u.rstrip('.,') for u in URL_PATTERN.findall((root / filename).read_text())]
+        if expected_url not in urls or any(u.startswith('https://mcp.genfeed.ai/mcp?') for u in urls):
             errors.append(f'{filename}: missing or stale install URL')
     for path in root.rglob('*'):
         relative = path.relative_to(root)

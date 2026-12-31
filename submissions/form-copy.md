@@ -20,7 +20,7 @@ This document prepares fields; it is not a legal attestation or submission recei
 | Privacy | https://genfeed.ai/privacy |
 | Terms | https://genfeed.ai/terms |
 | Connection | Hosted remote MCP, Streamable HTTP, OAuth |
-| MCP URL | https://mcp.genfeed.ai/mcp?toolsets=core,scheduler,content,generation,analytics,brand,knowledge,onboarding |
+| MCP URL | https://mcp.genfeed.ai/mcp |
 
 Long description (same copy as listing.json; usable in both portal description fields):
 

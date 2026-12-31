@@ -40,8 +40,18 @@ class PackageValidationTests(unittest.TestCase):
         self.change('plugins/claude/.mcp.json', lambda d: d['mcpServers']['genfeed'].update(url='https://mcp.genfeed.ai/mcp'))
         self.assertIn('Claude connector URL drift', validate(self.root))
 
+    def test_toolsets_query_rejected(self):
+        old = 'https://mcp.genfeed.ai/mcp?toolsets=core,brand'
+        self.change('mcp.json', lambda d: d['mcpServers']['genfeed'].update(url=old))
+        self.assertIn('mcp.json: install URL must have no query; the server ignores it', validate(self.root))
+
+    def test_toolsets_query_in_instructions_rejected(self):
+        path = self.root / 'llms-install.md'
+        path.write_text(path.read_text().replace('https://mcp.genfeed.ai/mcp`', 'https://mcp.genfeed.ai/mcp?toolsets=core`'))
+        self.assertIn('llms-install.md: missing or stale install URL', validate(self.root))
+
     def test_antigravity_connector_drift_rejected(self):
-        self.change('mcp_config.json', lambda d: d['mcpServers']['genfeed'].update(serverUrl='https://mcp.genfeed.ai/mcp'))
+        self.change('mcp_config.json', lambda d: d['mcpServers']['genfeed'].update(serverUrl='https://mcp.genfeed.ai/other'))
         self.assertIn('connector URL drift', validate(self.root))
 
     def test_writing_rule_missing_from_a_client_rejected(self):
