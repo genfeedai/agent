@@ -1,7 +1,7 @@
 # Genfeed MCP tools
 
 Generated from the assembled curated MCP catalog in `genfeedai/genfeed.ai`.
-Source actions revision: `c8ee30f902844bccf00edda3211d06711128e404`.
+Source actions revision: `15889856d9860f3872bf31c951481e1f79e8d4c2`.
 
 Count: 34. Toolsets: ads, brand, clipper, content, core, generation, insights, inspiration, knowledge, scheduler, skills-pro, social-inbox, workflows, workspace.
 
@@ -43,5 +43,5 @@ Approval means `mutationPolicy: 'approval-required'`. A pending approval is not 
 | `manage_social` | social-inbox | user | `action`, `input` | yes | Work the social inbox. draft_reply saves a reply or DM draft without sending; approve_draft and reject_draft decide a draft; reply and dm publish externally and need approval; assign, tag and resolve organize a conversation. |
 | `find_workflows` | workflows | user | `action` | no | Read workflows: list them, templates, the system catalog, runs, or inspect one (the status of a run is read with check_job). Read-only. |
 | `manage_workflow` | workflows | user | `action`, `input` | yes | Change workflows. create saves one; duplicate copies one without touching the source; install adds a system workflow to the workspace; schedule turns its schedule on or off; execute runs it and spends credits, so inspect it first with find_workflows; create_ad_remix and create_instagram_remix build a remix workflow from a source ad or Instagram post. |
-| `get_workspace` | workspace | user | `action` | no | Read what needs attention: tasks, activity, the inbox, the review queue, stalled items, a prep brief and social conversations. Read-only. |
-| `manage_workspace` | workspace | user | `action` | no | Work in the workspace. new_task records a task and task updates, comments on or completes one; neither starts work. new_chat and chat_message talk to the agent. organization reads or changes the organization settings an owner or admin edits in Settings (input.action read or update); it needs the organization-settings:write scope and an owner or admin role. |
+| `get_workspace` | workspace | user | `action` | no | Read what needs attention: tasks, activity, the inbox, the review queue, stalled items, a prep brief, social conversations and the Genfeed agent's answer to a chat message (chat_reply). Read-only. |
+| `manage_workspace` | workspace | user | `action` | no | Work in the workspace. new_task records a task and task updates, comments on or completes one; neither starts work. new_chat opens a conversation with the Genfeed agent and chat_message starts its turn, which uses credits; read the answer with get_workspace(action=chat_reply). organization reads or changes the organization settings an owner or admin edits in Settings (input.action read or update); it needs the organization-settings:write scope and an owner or admin role. |
